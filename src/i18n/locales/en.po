@@ -139,9 +139,39 @@ msgid "whatIs.awareTime"
 msgstr "<0>Why we track the time—and when to call an ambulance:</0> During a seizure, the brain consumes massive amounts of energy and oxygen. Most seizures stop naturally within 1 to 3 minutes. Call an ambulance immediately if it lasts <1>longer than 5 minutes</1>, as the brain may be unable to \"switch off\" the storm on its own and needs emergency medication. You should also call an ambulance right away in these situations, even if the seizure is shorter than 5 minutes:"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:236
+msgid "emergency.timerLabel"
+msgstr "⏱️ Seizure Timer (Call 999 if over 5 mins)"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:94
+msgid "emergency.btnPause"
+msgstr "⏸ Pause Timer"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:158
 msgid "video.label"
 msgstr "▶️ Acute Seizure Management Animation"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:96
+msgid "emergency.btnResume"
+msgstr "▶ Resume Timer"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:97
+msgid "emergency.btnStart"
+msgstr "▶ Start Seizure Timer"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:261
+msgid "emergency.dontsStrip"
+msgstr "⚠️ Nothing in mouth · Do NOT restrain · Gently roll to side"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:86
+msgid "emergency.timerAlert"
+msgstr "⚠️ OVER 5 MINUTES! CALL 999 IMMEDIATELY!"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:43
@@ -167,11 +197,32 @@ msgid "setup.summary"
 msgstr "📲 Setup & Guide"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:269
+msgid "emergency.recordVideoBtn"
+msgstr "📹 Record Seizure Video (For Doctor)"
+
+#. js-lingui-explicit-id
+#: src/components/EmergencyVideoModal.jsx:82
+msgid "emergency.videoModalTitle"
+msgstr "📹 Seizure Video Recorded"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:188
 msgid "footer.linkLabel"
 msgstr "🔗 Learn more about Epilepsy Foundation HK"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:273
+msgid "emergency.call999Btn"
+msgstr "🚑 CALL 999 AMBULANCE"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:71
+msgid "emergency.alert5MinTitle"
+msgstr "🚨 OVER 5 MINUTES — EMERGENCY"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:47
 #: src/pages/FirstAidPage.jsx:28
 msgid "action.safe"
 msgstr "A"
@@ -197,6 +248,7 @@ msgid "setup.androidLabel"
 msgstr "Android:"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:48
 #: src/pages/FirstAidPage.jsx:34
 msgid "action.safeShort"
 msgstr "Area"
@@ -207,11 +259,17 @@ msgid "emergency.back"
 msgstr "Back"
 
 #. js-lingui-explicit-id
+#: src/components/EmergencyVideoModal.jsx:89
+msgid "emergency.videoModalClose"
+msgstr "Back"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:105
 msgid "app.title"
 msgstr "Be Aware n' Be Around"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:40
 #: src/pages/FirstAidPage.jsx:27
 msgid "action.stay"
 msgstr "C"
@@ -222,9 +280,20 @@ msgid "header.slogan"
 msgstr "C A R E"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:64
+msgid "emergency.step4Desc"
+msgstr "Call 999 if over 5 mins, repeated, injured, in water, pregnant, unusual, or whenever in doubt."
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:41
 #: src/pages/FirstAidPage.jsx:33
 msgid "action.stayShort"
 msgstr "Calmly"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:96
+msgid "emergency.quitCancel"
+msgstr "Cancel"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:25
@@ -238,6 +307,7 @@ msgid "dialog.close"
 msgstr "Close"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:61
 #: src/pages/FirstAidPage.jsx:30
 msgid "action.help"
 msgstr "E"
@@ -253,6 +323,12 @@ msgid "header.brandTitle"
 msgstr "EFHK Epilepsy Toolkit"
 
 #. js-lingui-explicit-id
+#: src/components/EmergencyVideoModal.jsx:66
+msgid "emergency.videoShareTitle"
+msgstr "EFHK Seizure Video Record"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:62
 #: src/pages/FirstAidPage.jsx:36
 msgid "action.helpShort"
 msgstr "Emergency"
@@ -266,6 +342,11 @@ msgstr "Emergency"
 #: src/components/AppHeader.jsx:76
 msgid "emergency.badge"
 msgstr "EMERGENCY"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:259
+msgid "emergency.actionsAriaLabel"
+msgstr "Emergency Actions"
 
 #. js-lingui-explicit-id
 #: src/components/AppHeader.jsx:68
@@ -319,14 +400,34 @@ msgid "language.selectorLabel"
 msgstr "Language"
 
 #. js-lingui-explicit-id
+#: src/App.jsx:95
+msgid "emergency.quitPrompt"
+msgstr "Leaving Emergency Mode will stop the seizure timer and voice guide."
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:39
 msgid "playlist.loading"
 msgstr "Loading…"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:150
+msgid "emergency.loopAriaLabel"
+msgstr "Looping First-Aid Announcement"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:50
+msgid "emergency.step2Desc"
+msgstr "Move sharp or hard objects away and cushion their head with something soft."
+
+#. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:225
 msgid "playlist.mute"
 msgstr "Mute"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:57
+msgid "emergency.step3Desc"
+msgstr "Never put anything in their mouth or restrain them. Gently roll onto their side without force as soon as safe."
 
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:38
@@ -339,9 +440,19 @@ msgid "setup.iosInstructions"
 msgstr "Open in Safari, tap Share, then select Add to Home Screen."
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:185
+msgid "emergency.pause"
+msgstr "Pause"
+
+#. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:166
 msgid "playlist.pause"
 msgstr "Pause"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:186
+msgid "emergency.play"
+msgstr "Play"
 
 #. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:166
@@ -357,6 +468,11 @@ msgstr "Play all once"
 #: src/components/FirstAidPlaylist.jsx:91
 msgid "playlist.error"
 msgstr "Playback failed. Press play to try again."
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:211
+msgid "emergency.seekLabel"
+msgstr "Playback position"
 
 #. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:89
@@ -384,6 +500,17 @@ msgid "faq.question4"
 msgstr "Q3: How does the counter work?"
 
 #. js-lingui-explicit-id
+#: src/App.jsx:97
+msgid "emergency.quitConfirm"
+msgstr "Quit"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:94
+msgid "emergency.quitTitle"
+msgstr "Quit Emergency Mode?"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:54
 #: src/pages/FirstAidPage.jsx:29
 msgid "action.side"
 msgstr "R"
@@ -410,14 +537,30 @@ msgid "playlist.repeatOne"
 msgstr "Repeat one"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:254
+msgid "emergency.btnReset"
+msgstr "Reset"
+
+#. js-lingui-explicit-id
 #: src/components/BottomNav.jsx:23
 msgid "nav.resource"
 msgstr "Resource"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:55
 #: src/pages/FirstAidPage.jsx:35
 msgid "action.sideShort"
 msgstr "Roll"
+
+#. js-lingui-explicit-id
+#: src/components/EmergencyVideoModal.jsx:112
+msgid "emergency.videoDownload"
+msgstr "Save Video"
+
+#. js-lingui-explicit-id
+#: src/components/EmergencyVideoModal.jsx:101
+msgid "emergency.videoPrivacyNote"
+msgstr "Saved privately on your phone only—never uploaded. Save or share this clip to Photos so the doctor can review the seizure."
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:38
@@ -430,10 +573,20 @@ msgid "header.subtitle"
 msgstr "Seizure First Aid Guide<0/>How to C. A. R. E. during a seizure"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:234
+msgid "emergency.timerAriaLabel"
+msgstr "Seizure Timer"
+
+#. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:264
 #: src/components/FirstAidPlaylist.jsx:275
 msgid "playlist.settings"
 msgstr "Settings"
+
+#. js-lingui-explicit-id
+#: src/components/EmergencyVideoModal.jsx:120
+msgid "emergency.videoShare"
+msgstr "Share / Save to Photos"
 
 #. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:276
@@ -447,9 +600,49 @@ msgid "playlist.speedOption"
 msgstr "Speed {rate}×"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:91
+msgid "emergency.timerReady"
+msgstr "Starting the timer automatically loops calm voice reminders"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:43
+msgid "emergency.step1Desc"
+msgstr "Stay calm, remain close by, and track the seizure until they are fully recovered."
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:83
+msgid "emergency.liveIdleDesc"
+msgstr "Stay calm, stay close, and follow the C.A.R.E. steps below."
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:42
+msgid "emergency.step1Title"
+msgstr "Step 1: C — Calmly Stay"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:49
+msgid "emergency.step2Title"
+msgstr "Step 2: A — Area Clear"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:56
+msgid "emergency.step3Title"
+msgstr "Step 3: R — Roll to Side"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:63
+msgid "emergency.step4Title"
+msgstr "Step 4: E — Emergency Help"
+
+#. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:42
 msgid "setup.educationInstructions"
 msgstr "Tap a button to hear the clinical instruction for that step."
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:74
+msgid "emergency.liveIdleTitle"
+msgstr "Tap any step or Start Timer to loop voice guidance"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:24
@@ -467,9 +660,29 @@ msgid "whatIs.scienceHeading"
 msgstr "The Science Behind the Seizure"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:77
+msgid "emergency.alert5MinDesc"
+msgstr "The seizure has lasted over 5 minutes. Tap the red CALL 999 button immediately and keep protecting their head and airway."
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:90
+msgid "emergency.timerPaused"
+msgstr "Timer paused"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:88
+msgid "emergency.timerRunning"
+msgstr "Timing active... Stay calm and keep them safe"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:92
 msgid "install.fallbackAlert"
 msgstr "To install, use your browser's Add to Home Screen option."
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:219
+msgid "emergency.loopToggle"
+msgstr "Toggle loop"
 
 #. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:224

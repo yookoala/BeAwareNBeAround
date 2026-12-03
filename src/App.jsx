@@ -1,14 +1,18 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { t } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { activateLocale, i18n } from './i18n/setup';
 import { getInstallId } from './services/install';
+import { flushPendingPwaReload, setPwaReloadGuard } from './services/pwa';
 import { useAutoHideChrome } from './hooks/useAutoHideChrome';
 import { useClickCounter } from './hooks/useClickCounter';
 import { AppHeader } from './components/AppHeader';
 import { BottomNav } from './components/BottomNav';
+import ConfirmDialog from './components/ConfirmDialog';
 import FirstAidPage from './pages/FirstAidPage';
 import GuideSubViewPage from './pages/GuideSubViewPage';
+import EmergencyPage from './pages/EmergencyPage';
 import { resolveRouterBasename } from './utils/routerBase';
 
 // App shell (release/v1): owns the shared chrome (header + 3-tab bottom nav),
@@ -17,13 +21,23 @@ import { resolveRouterBasename } from './utils/routerBase';
 export function AppRoutes() {
   useLingui();
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, key: locationKey } = useLocation();
   const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
   const isEmergency = normalizedPath === '/emergency';
   // Resource and guide sub-views render their own SubViewLayout top bar.
   const isSubView = normalizedPath.startsWith('/resource/')
     || normalizedPath.startsWith('/guide/');
   const chromeHidden = useAutoHideChrome();
+  const [emergencyQuitOpen, setEmergencyQuitOpen] = useState(false);
+
+  useEffect(() => {
+    setPwaReloadGuard(() => isEmergency);
+    if (!isEmergency) {
+      flushPendingPwaReload();
+    }
+    return () => setPwaReloadGuard(() => false);
+  }, [isEmergency]);
+
   // Captured once at app load so tab switches never change the tracked URL.
   const [targetUrl] = useState(() => window.location.href);
   const [language, setLanguage] = useState(() => i18n.locale);
@@ -45,6 +59,15 @@ export function AppRoutes() {
     }
   }
 
+  function handleQuitEmergency() {
+    setEmergencyQuitOpen(false);
+    if (locationKey !== 'default') {
+      navigate(-1);
+      return;
+    }
+    navigate('/');
+  }
+
   return (
     <main>
       {!isSubView && (
@@ -54,6 +77,7 @@ export function AppRoutes() {
           onNavigateHome={navigateHome}
           hidden={!isEmergency && chromeHidden}
           emergencyMode={isEmergency}
+          onBack={isEmergency ? () => setEmergencyQuitOpen(true) : undefined}
         />
       )}
       <Routes>
@@ -61,8 +85,20 @@ export function AppRoutes() {
         <Route path="/guide/setup" element={<GuideSubViewPage variant="setup" />} />
         <Route path="/guide/what-is" element={<GuideSubViewPage variant="what-is" />} />
         <Route path="/guide/faq" element={<GuideSubViewPage variant="faq" />} />
+        <Route path="/emergency" element={<EmergencyPage language={language} />} />
       </Routes>
       {!isEmergency && <BottomNav hidden={chromeHidden} />}
+      {isEmergency && emergencyQuitOpen && (
+        <ConfirmDialog
+          id="emergency-quit-dialog"
+          title={t({ id: 'emergency.quitTitle', message: 'Quit Emergency Mode?' })}
+          prompt={t({ id: 'emergency.quitPrompt', message: 'Leaving Emergency Mode will stop the seizure timer and voice guide.' })}
+          cancelLabel={t({ id: 'emergency.quitCancel', message: 'Cancel' })}
+          confirmLabel={t({ id: 'emergency.quitConfirm', message: 'Quit' })}
+          onCancel={() => setEmergencyQuitOpen(false)}
+          onConfirm={handleQuitEmergency}
+        />
+      )}
     </main>
   );
 }

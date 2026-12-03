@@ -144,6 +144,47 @@ test('auto-hides the header and bottom nav on downward scroll, closes any open l
   expect(screen.queryByRole('menuitem')).not.toBeInTheDocument();
 });
 
+test('emergency mode hides the bottom nav, keeps the header pinned, and confirms before quitting via Back', async () => {
+  Object.defineProperty(window, 'innerHeight', { value: 800, configurable: true, writable: true });
+  Object.defineProperty(window, 'scrollY', { value: 0, configurable: true, writable: true });
+  const { container, counter } = renderShell(['/']);
+
+  expect(await screen.findByRole('heading', { name: "Be Aware n' Be Around" })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('link', { name: '緊急' }));
+
+  expect(container.querySelector('.bottom-nav')).toBeNull();
+  const header = screen.getByRole('banner');
+  expect(screen.getByText('緊急模式')).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: '返回' })).toBeInTheDocument();
+
+  window.scrollY = 200;
+  fireEvent.scroll(window);
+  expect(header).not.toHaveClass('is-hidden');
+
+  fireEvent.click(screen.getByRole('button', { name: '返回' }));
+  const dialog = screen.getByRole('dialog', { name: '退出緊急模式？' });
+  expect(dialog).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: '取消' })).toHaveFocus();
+
+  fireEvent.click(screen.getByRole('button', { name: '取消' }));
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  expect(screen.getByText('緊急模式')).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole('button', { name: '返回' }));
+  fireEvent.click(screen.getByRole('button', { name: '退出' }));
+  expect(await screen.findByRole('heading', { name: "Be Aware n' Be Around" })).toBeInTheDocument();
+  expect(container.querySelector('.bottom-nav')).not.toBeNull();
+  expect(visitPosts(counter.requests)).toHaveLength(1);
+});
+
+test('quitting emergency mode when opened directly falls back to /', async () => {
+  renderShell(['/emergency']);
+
+  fireEvent.click(await screen.findByRole('button', { name: '返回' }));
+  fireEvent.click(screen.getByRole('button', { name: '退出' }));
+  expect(await screen.findByRole('heading', { name: "Be Aware n' Be Around" })).toBeInTheDocument();
+});
+
 test('resolveRouterBasename defaults to "/" and normalizes subfolder base paths', () => {
   expect(resolveRouterBasename(undefined)).toBe('/');
   expect(resolveRouterBasename('')).toBe('/');

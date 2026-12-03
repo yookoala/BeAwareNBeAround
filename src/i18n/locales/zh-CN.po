@@ -139,9 +139,39 @@ msgid "whatIs.awareTime"
 msgstr "<0>为什么要记录时间——以及何时必须呼叫救护车：</0>发作期间，大脑会消耗大量能量和氧气。绝大多数发作会在 1 到 3 分钟内自行停止。但如果抽搐持续<1>超过 5 分钟</1>，说明大脑可能无法自行“关闭”这场电流风暴，必须立即拨打急救电话呼叫救护车，由专业医护人员给予紧急药物干预。此外，即便发作时间短于 5 分钟，遇到以下情况也应立即呼叫救护车："
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:236
+msgid "emergency.timerLabel"
+msgstr "⏱️ 发作计时器（超过 5 分钟须呼叫救护车）"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:94
+msgid "emergency.btnPause"
+msgstr "⏸ 暂停计时"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:158
 msgid "video.label"
 msgstr "▶️ 急性癫痫发作处理动画"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:96
+msgid "emergency.btnResume"
+msgstr "▶ 继续计时"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:97
+msgid "emergency.btnStart"
+msgstr "▶ 开始发作计时"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:261
+msgid "emergency.dontsStrip"
+msgstr "⚠️ 切勿塞物入口 · 切勿强行按压 · 安全时轻轻侧卧"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:86
+msgid "emergency.timerAlert"
+msgstr "⚠️ 发作已超过 5 分钟！请立即呼叫救护车！"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:43
@@ -167,11 +197,32 @@ msgid "setup.summary"
 msgstr "📲 安装及使用指南"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:269
+msgid "emergency.recordVideoBtn"
+msgstr "📹 录像记录发作（可供医生参考）"
+
+#. js-lingui-explicit-id
+#: src/components/EmergencyVideoModal.jsx:82
+msgid "emergency.videoModalTitle"
+msgstr "📹 已录制发作视频"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:188
 msgid "footer.linkLabel"
 msgstr "🔗 了解更多 Epilepsy Foundation HK"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:273
+msgid "emergency.call999Btn"
+msgstr "🚑 立即致电 999 呼叫救护车"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:71
+msgid "emergency.alert5MinTitle"
+msgstr "🚨 超过 5 分钟紧急警告"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:47
 #: src/pages/FirstAidPage.jsx:28
 msgid "action.safe"
 msgstr "望"
@@ -197,6 +248,7 @@ msgid "setup.androidLabel"
 msgstr "Android："
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:48
 #: src/pages/FirstAidPage.jsx:34
 msgid "action.safeShort"
 msgstr "观察环境"
@@ -207,11 +259,17 @@ msgid "emergency.back"
 msgstr "返回"
 
 #. js-lingui-explicit-id
+#: src/components/EmergencyVideoModal.jsx:89
+msgid "emergency.videoModalClose"
+msgstr "返回急救"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:105
 msgid "app.title"
 msgstr "Be Aware n' Be Around"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:40
 #: src/pages/FirstAidPage.jsx:27
 msgid "action.stay"
 msgstr "守"
@@ -222,9 +280,20 @@ msgid "header.slogan"
 msgstr "守、望、相、助"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:64
+msgid "emergency.step4Desc"
+msgstr "若超过 5 分钟、连续发作、受伤、水中发作、怀孕或有任何疑虑，立即呼叫救护车。"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:41
 #: src/pages/FirstAidPage.jsx:33
 msgid "action.stayShort"
 msgstr "守候计时"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:96
+msgid "emergency.quitCancel"
+msgstr "取消"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:25
@@ -238,6 +307,7 @@ msgid "dialog.close"
 msgstr "关闭"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:61
 #: src/pages/FirstAidPage.jsx:30
 msgid "action.help"
 msgstr "助"
@@ -253,6 +323,12 @@ msgid "header.brandTitle"
 msgstr "癫痫锦囊"
 
 #. js-lingui-explicit-id
+#: src/components/EmergencyVideoModal.jsx:66
+msgid "emergency.videoShareTitle"
+msgstr "EFHK 癫痫发作录像记录"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:62
 #: src/pages/FirstAidPage.jsx:36
 msgid "action.helpShort"
 msgstr "及时求助"
@@ -266,6 +342,11 @@ msgstr "紧急"
 #: src/components/AppHeader.jsx:76
 msgid "emergency.badge"
 msgstr "紧急模式"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:259
+msgid "emergency.actionsAriaLabel"
+msgstr "紧急行动"
 
 #. js-lingui-explicit-id
 #: src/components/AppHeader.jsx:68
@@ -319,14 +400,34 @@ msgid "language.selectorLabel"
 msgstr "语言"
 
 #. js-lingui-explicit-id
+#: src/App.jsx:95
+msgid "emergency.quitPrompt"
+msgstr "离开紧急模式将停止发作计时器和语音指引。"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:39
 msgid "playlist.loading"
 msgstr "加载中…"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:150
+msgid "emergency.loopAriaLabel"
+msgstr "循环急救语音指示"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:50
+msgid "emergency.step2Desc"
+msgstr "移开附近坚硬或尖锐物品，用外套或背包等软物垫在患者头部下方。"
+
+#. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:225
 msgid "playlist.mute"
 msgstr "静音"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:57
+msgid "emergency.step3Desc"
+msgstr "切勿往嘴里塞任何东西或强行按压；安全且不强行用力时，轻轻翻身侧卧。"
 
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:38
@@ -339,9 +440,19 @@ msgid "setup.iosInstructions"
 msgstr "使用 Safari 浏览器打开此网页，点击「分享」图标，然后选择「添加到主屏幕」。"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:185
+msgid "emergency.pause"
+msgstr "暂停"
+
+#. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:166
 msgid "playlist.pause"
 msgstr "暂停"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:186
+msgid "emergency.play"
+msgstr "播放"
 
 #. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:166
@@ -357,6 +468,11 @@ msgstr "全部播放一次"
 #: src/components/FirstAidPlaylist.jsx:91
 msgid "playlist.error"
 msgstr "播放失败，请按播放重试。"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:211
+msgid "emergency.seekLabel"
+msgstr "播放位置"
 
 #. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:89
@@ -384,6 +500,17 @@ msgid "faq.question4"
 msgstr "Q3: 为什么点击次数没有立即更新？"
 
 #. js-lingui-explicit-id
+#: src/App.jsx:97
+msgid "emergency.quitConfirm"
+msgstr "退出"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:94
+msgid "emergency.quitTitle"
+msgstr "退出紧急模式？"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:54
 #: src/pages/FirstAidPage.jsx:29
 msgid "action.side"
 msgstr "相"
@@ -410,14 +537,30 @@ msgid "playlist.repeatOne"
 msgstr "单曲重复"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:254
+msgid "emergency.btnReset"
+msgstr "重置"
+
+#. js-lingui-explicit-id
 #: src/components/BottomNav.jsx:23
 msgid "nav.resource"
 msgstr "资源"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:55
 #: src/pages/FirstAidPage.jsx:35
 msgid "action.sideShort"
 msgstr "护头侧卧"
+
+#. js-lingui-explicit-id
+#: src/components/EmergencyVideoModal.jsx:112
+msgid "emergency.videoDownload"
+msgstr "下载保存视频"
+
+#. js-lingui-explicit-id
+#: src/components/EmergencyVideoModal.jsx:101
+msgid "emergency.videoPrivacyNote"
+msgstr "视频仅保存在您的手机本地，绝不上传任何服务器。请保存视频并在复诊时提供给医生参考。"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:38
@@ -430,10 +573,20 @@ msgid "header.subtitle"
 msgstr "处理急性癫痫发作的口诀"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:234
+msgid "emergency.timerAriaLabel"
+msgstr "发作计时器"
+
+#. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:264
 #: src/components/FirstAidPlaylist.jsx:275
 msgid "playlist.settings"
 msgstr "播放设置"
+
+#. js-lingui-explicit-id
+#: src/components/EmergencyVideoModal.jsx:120
+msgid "emergency.videoShare"
+msgstr "分享／存至相册"
 
 #. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:276
@@ -447,9 +600,49 @@ msgid "playlist.speedOption"
 msgstr "速度 {rate}×"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:91
+msgid "emergency.timerReady"
+msgstr "点击“开始计时”将自动开启循环语音提示"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:43
+msgid "emergency.step1Desc"
+msgstr "保持镇定，留在患者身旁记录发作时间，陪伴直至完全恢复清醒。"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:83
+msgid "emergency.liveIdleDesc"
+msgstr "保持冷静，留在患者身旁，跟随“守、望、相、助”步骤处理。"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:42
+msgid "emergency.step1Title"
+msgstr "第一步：守（保持冷静、守候计时）"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:49
+msgid "emergency.step2Title"
+msgstr "第二步：望（观察环境、垫护头部）"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:56
+msgid "emergency.step3Title"
+msgstr "第三步：相（切勿塞口、安全侧卧）"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:63
+msgid "emergency.step4Title"
+msgstr "第四步：助（及时呼叫救护车）"
+
+#. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:42
 msgid "setup.educationInstructions"
 msgstr "点击彩色按键，手机会播放该步骤的急救指示。"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:74
+msgid "emergency.liveIdleTitle"
+msgstr "点击上方按键或“开始计时”开启循环播报"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:24
@@ -467,9 +660,29 @@ msgid "whatIs.scienceHeading"
 msgstr "癫痫发作背后的科学原理"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:77
+msgid "emergency.alert5MinDesc"
+msgstr "抽搐已超过 5 分钟，请立即点击下方红色按钮呼叫救护车，并继续保护患者头部与呼吸道通畅。"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:90
+msgid "emergency.timerPaused"
+msgstr "计时已暂停"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:88
+msgid "emergency.timerRunning"
+msgstr "正在计时……请保持冷静，陪伴患者"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:92
 msgid "install.fallbackAlert"
 msgstr "请使用浏览器的「加入主屏幕」选项安装。"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:219
+msgid "emergency.loopToggle"
+msgstr "循环播放"
 
 #. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:224
