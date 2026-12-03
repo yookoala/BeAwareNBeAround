@@ -9,3 +9,6 @@ test-results/
 
 # Ignore OS-specific files
 .DS_Store
+
+# Ignore dotenv files
+.env*
