@@ -12,6 +12,10 @@ import { BottomNav } from './components/BottomNav';
 import ConfirmDialog from './components/ConfirmDialog';
 import FirstAidPage from './pages/FirstAidPage';
 import GuideSubViewPage from './pages/GuideSubViewPage';
+import ResourcePage from './pages/ResourcePage';
+import ResourceSocialPage from './pages/ResourceSocialPage';
+import ResourceCoursesPage from './pages/ResourceCoursesPage';
+import ResourceLegalPage from './pages/ResourceLegalPage';
 import EmergencyPage from './pages/EmergencyPage';
 import { resolveRouterBasename } from './utils/routerBase';
 
@@ -85,6 +89,17 @@ export function AppRoutes() {
         <Route path="/guide/setup" element={<GuideSubViewPage variant="setup" />} />
         <Route path="/guide/what-is" element={<GuideSubViewPage variant="what-is" />} />
         <Route path="/guide/faq" element={<GuideSubViewPage variant="faq" />} />
+        <Route path="/resource" element={<ResourcePage />} />
+        <Route path="/resource/social" element={<ResourceSocialPage />} />
+        <Route path="/resource/courses" element={<ResourceCoursesPage />} />
+        <Route
+          path="/resource/privacy"
+          element={<ResourceLegalPage variant="privacy" language={language} onLanguageChange={changeLanguage} />}
+        />
+        <Route
+          path="/resource/terms"
+          element={<ResourceLegalPage variant="terms" language={language} onLanguageChange={changeLanguage} />}
+        />
         <Route path="/emergency" element={<EmergencyPage language={language} />} />
       </Routes>
       {!isEmergency && <BottomNav hidden={chromeHidden} />}

@@ -69,6 +69,21 @@ msgid "guide.step1"
 msgstr "<0>Calmly Stay</0>: Keep calm, stay close by, and time the seizure."
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:170
+msgid "resource.legal.terms.s3Consult"
+msgstr "<0>Consult Qualified Professionals:</0> Always seek the advice of your neurologist, physician, or other qualified healthcare provider regarding diagnosis, medication changes, or seizure action plans."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:189
+msgid "resource.legal.terms.v1S4Device"
+msgstr "<0>Device & Audio Readiness:</0> You are responsible for maintaining your device battery, audio volume, and browser permissions needed for camera capture and offline playback."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:175
+msgid "resource.legal.terms.s3Emergency"
+msgstr "<0>Emergencies:</0> Never delay seeking emergency medical help because of this application. Call 999 (in Hong Kong) or your local emergency service immediately if a seizure lasts over 5 minutes, repeats without full recovery, involves injury, occurs in water, involves pregnancy or breathing difficulty, is a first-time seizure, or whenever you are in doubt."
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:55
 msgid "guide.step4"
 msgstr "<0>Emergency Help</0>: Seek help and call 999 if it lasts over 5 minutes or if they are injured."
@@ -77,6 +92,16 @@ msgstr "<0>Emergency Help</0>: Seek help and call 999 if it lasts over 5 minutes
 #: src/pages/GuideSubViewPage.jsx:72
 msgid "whatIs.ambulanceFirst"
 msgstr "<0>First-time seizure (or unknown medical history):</0> Without a known history of epilepsy, a seizure can be a warning sign of another urgent medical emergency, such as a stroke, head trauma, or severe infection."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:140
+msgid "resource.legal.terms.v1Callout"
+msgstr "<0>Important Medical & Emergency Notice:</0> This application is for educational and public seizure first-aid guidance purposes only. It is <1>not a medical device</1> and does not replace professional medical advice or emergency services. In a medical emergency, <2>call 999 (Hong Kong)</2> or your local emergency number immediately."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:165
+msgid "resource.legal.terms.v1S3NoAdvice"
+msgstr "<0>No Medical Advice:</0> All text, audio prompts, and animations in this application are provided for general educational and seizure first-aid awareness only. Nothing in this application constitutes medical advice, diagnosis, or treatment, or creates a doctor–patient relationship."
 
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:74
@@ -89,9 +114,19 @@ msgid "whatIs.ambulancePregnancy"
 msgstr "<0>Pregnancy or other serious medical conditions:</0> During pregnancy, a seizure can reduce oxygen supply to the baby or signal a life-threatening complication like eclampsia. People with conditions like diabetes or heart disease also need prompt medical evaluation."
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:75
+msgid "resource.legal.privacy.v1Callout"
+msgstr "<0>Privacy-First Design:</0> This application does not require user accounts and collects no personal health records. Any emergency seizure video you record stays strictly on your own device and is <1>never uploaded to EFHK servers</1>."
+
+#. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:71
 msgid "whatIs.ambulanceRepeated"
 msgstr "<0>Repeated seizures:</0> A second seizure starts before the person fully regains consciousness, leaving the brain no time to recover."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:184
+msgid "resource.legal.terms.s4Video"
+msgstr "<0>Respectful Video Capture:</0> If you use Emergency Mode to record a seizure video for medical consultation, please respect the dignity, consent, and privacy of the individual and share recordings only with appropriate caregivers or healthcare professionals."
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:54
@@ -180,10 +215,50 @@ msgid "faq.summary"
 msgstr "❓ Frequently Asked Questions (FAQ)"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:19
+msgid "resource.hub.social"
+msgstr "🌐 Social media"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:39
+msgid "resource.website"
+msgstr "🏠 Epilepsy Foundation of Hong Kong (Official Website)"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:115
+msgid "resource.aboutToolkit.version"
+msgstr "🏷️ Version"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:23
+msgid "resource.hub.donate"
+msgstr "💖 Donate"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:42
 #: src/pages/GuideSubViewPage.jsx:19
 msgid "whatIs.summary"
 msgstr "💡 What is Be Aware n' Be Around?"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:107
+msgid "resource.aboutToolkit.terms"
+msgstr "📄 Application Terms of Service"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:20
+msgid "resource.hub.events"
+msgstr "📅 Latest events"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:22
+msgid "resource.hub.courses"
+msgstr "📚 Online courses"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:24
+msgid "resource.hub.contact"
+msgstr "📞 Contact us"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:41
@@ -207,9 +282,19 @@ msgid "emergency.videoModalTitle"
 msgstr "📹 Seizure Video Recorded"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:99
+msgid "resource.aboutToolkit.privacy"
+msgstr "🔒 Application Privacy Policy"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:188
 msgid "footer.linkLabel"
 msgstr "🔗 Learn more about Epilepsy Foundation HK"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:84
+msgid "resource.moreLinks"
+msgstr "🔗 More Links"
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:273
@@ -222,10 +307,85 @@ msgid "emergency.alert5MinTitle"
 msgstr "🚨 OVER 5 MINUTES — EMERGENCY"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:146
+msgid "resource.legal.terms.s1Title"
+msgstr "1. Acceptance of Terms"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:81
+msgid "resource.legal.privacy.s1Title"
+msgstr "1. Scope & Overview"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:154
+msgid "resource.legal.terms.s2Title"
+msgstr "2. About the Application & Intended Use"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:89
+msgid "resource.legal.privacy.v1S2Title"
+msgstr "2. Emergency Mode Camera, Video & Offline Audio"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:97
+msgid "resource.legal.privacy.v1S3Title"
+msgstr "3. Anonymous Usage & Click Counter Analytics"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:162
+msgid "resource.legal.terms.s3Title"
+msgstr "3. Medical Disclaimer"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:105
+msgid "resource.legal.privacy.v1S4Title"
+msgstr "4. Third-Party Embeds & External Links"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:181
+msgid "resource.legal.terms.v1S4Title"
+msgstr "4. User Responsibilities"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:113
+msgid "resource.legal.privacy.v1S5Title"
+msgstr "5. Local Browser Data Control & Your Rights"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:195
+msgid "resource.legal.terms.s5Title"
+msgstr "5. Third-Party Services & External Links"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:203
+msgid "resource.legal.terms.s6Title"
+msgstr "6. Intellectual Property & Permitted Use"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:121
+msgid "resource.legal.privacy.v1S6Title"
+msgstr "6. Policy Updates & Prevailing Language"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:211
+msgid "resource.legal.terms.s7Title"
+msgstr "7. Disclaimer of Warranties & Limitation of Liability"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:219
+msgid "resource.legal.terms.s8Title"
+msgstr "8. Modifications, Governing Law & Prevailing Language"
+
+#. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:47
 #: src/pages/FirstAidPage.jsx:28
 msgid "action.safe"
 msgstr "A"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:91
+msgid "resource.aboutToolkit.title"
+msgstr "About EFHK Epilepsy Toolkit"
 
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:102
@@ -248,6 +408,21 @@ msgid "setup.androidLabel"
 msgstr "Android:"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:47
+msgid "resource.legal.privacy.title"
+msgstr "Application Privacy Policy"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:48
+msgid "resource.legal.terms.title"
+msgstr "Application Terms of Service"
+
+#. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:133
+msgid "resource.versionDialog.title"
+msgstr "Application Version"
+
+#. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:48
 #: src/pages/FirstAidPage.jsx:34
 msgid "action.safeShort"
@@ -267,6 +442,21 @@ msgstr "Back"
 #: src/pages/FirstAidPage.jsx:105
 msgid "app.title"
 msgstr "Be Aware n' Be Around"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:115
+msgid "resource.legal.privacy.v1S5Body"
+msgstr "Because this application stores only an anonymous installation ID and offline PWA cache locally in your browser, you may clear your browser site data or uninstall the PWA at any time to remove all locally stored files. For inquiries or requests under Hong Kong's Personal Data (Privacy) Ordinance (Cap. 486), please contact EFHK using the details below."
+
+#. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:145
+msgid "resource.versionDialog.builtLabel"
+msgstr "Built"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:148
+msgid "resource.legal.terms.s1Body"
+msgstr "By accessing, installing, or using the EFHK Epilepsy Toolkit (\"Be Aware n' Be Around\") web application and Progressive Web App (PWA) provided by the Epilepsy Foundation of Hong Kong (\"EFHK\"), you agree to be bound by these Terms of Service. If you do not agree, please discontinue use of the application."
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:40
@@ -291,7 +481,7 @@ msgid "action.stayShort"
 msgstr "Calmly"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:96
+#: src/App.jsx:111
 msgid "emergency.quitCancel"
 msgstr "Cancel"
 
@@ -301,10 +491,35 @@ msgid "counter.label"
 msgstr "Clicks"
 
 #. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:176
+msgid "resource.versionDialog.close"
+msgstr "Close"
+
+#. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:332
 #: src/components/InfoPanel.jsx:38
 msgid "dialog.close"
 msgstr "Close"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceCoursesPage.jsx:20
+msgid "resource.courses.comingSoon"
+msgstr "Coming soon"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:229
+msgid "resource.legal.contactTitle"
+msgstr "Contact Us"
+
+#. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:157
+msgid "resource.versionDialog.copied"
+msgstr "Copied version info"
+
+#. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:168
+msgid "resource.versionDialog.copy"
+msgstr "Copy"
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:61
@@ -319,13 +534,40 @@ msgstr "Education Mode"
 
 #. js-lingui-explicit-id
 #: src/components/AppHeader.jsx:72
+#: src/components/AppVersionDialog.jsx:110
+#: src/components/AppVersionDialog.jsx:136
 msgid "header.brandTitle"
 msgstr "EFHK Epilepsy Toolkit"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:156
+msgid "resource.legal.terms.v1S2Body"
+msgstr "EFHK is a non-profit charitable organization in Hong Kong dedicated to supporting people with epilepsy, their caregivers, and public education. This free application provides seizure first-aid education (C.A.R.E.), Emergency Mode tools (seizure timer, offline looping voice reminders, emergency call shortcut, and local seizure video capture), and EFHK resource links."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:221
+msgid "resource.legal.terms.s8Body"
+msgstr "EFHK may update these Terms of Service or modify or discontinue features of the application at any time. Continued use after changes take effect constitutes acceptance of the revised Terms. These Terms are governed by and construed in accordance with the laws of the Hong Kong Special Administrative Region. These Terms are provided in Traditional Chinese, Simplified Chinese, and English; in the event of any inconsistency or discrepancy between the English and Chinese versions, the English version shall prevail."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:123
+msgid "resource.legal.privacy.v1S6Body"
+msgstr "EFHK may update this Privacy Policy from time to time to reflect feature updates or legal requirements. This Privacy Policy is provided in Traditional Chinese, Simplified Chinese, and English; in the event of any inconsistency or discrepancy between the English and Chinese versions, the English version shall prevail."
 
 #. js-lingui-explicit-id
 #: src/components/EmergencyVideoModal.jsx:66
 msgid "emergency.videoShareTitle"
 msgstr "EFHK Seizure Video Record"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:238
+msgid "resource.legal.emailLabel"
+msgstr "Email:"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:197
+msgid "resource.legal.terms.v1S5Body"
+msgstr "Embedded YouTube videos and external links (including EFHK social media channels and Linktree) are provided for convenience; EFHK does not control and is not responsible for the availability, security, or content of third-party platforms."
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:62
@@ -352,6 +594,26 @@ msgstr "Emergency Actions"
 #: src/components/AppHeader.jsx:68
 msgid "organization.logoAlt"
 msgstr "Epilepsy Foundation of Hong Kong"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:244
+msgid "resource.legal.contactPageLink"
+msgstr "Epilepsy Foundation of Hong Kong — Contact Us"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:67
+msgid "resource.legal.privacy.operator"
+msgstr "Epilepsy Foundation of Hong Kong (EFHK) · EFHK Epilepsy Toolkit (Be Aware n' Be Around)"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:132
+msgid "resource.legal.terms.operator"
+msgstr "Epilepsy Foundation of Hong Kong (EFHK) · EFHK Epilepsy Toolkit (Be Aware n' Be Around)"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:30
+msgid "resource.title"
+msgstr "Epilepsy Foundation of Hong Kong Resource Centre"
 
 #. js-lingui-explicit-id
 #: src/components/BottomNav.jsx:19
@@ -384,6 +646,21 @@ msgid "setup.operateHeading"
 msgstr "How to Operate"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:21
+msgid "resource.hub.about"
+msgstr "ℹ️ About us"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:91
+msgid "resource.legal.privacy.v1S2Body"
+msgstr "If you choose to record a seizure video in Emergency Mode to show a doctor, the video is captured via your device camera and stays strictly in temporary browser memory on your device until you explicitly download or share it through your device's share sheet. Recorded videos are never uploaded to EFHK or any external server. Built-in first-aid voice guidance audio and application assets are cached locally by the PWA service worker so they remain available offline."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:231
+msgid "resource.legal.contactIntro"
+msgstr "If you have any questions regarding this document or the EFHK Epilepsy Toolkit, please contact the Epilepsy Foundation of Hong Kong:"
+
+#. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:104
 msgid "faq.answer3"
 msgstr "Install this PWA or add it to your home screen after a successful first load."
@@ -400,7 +677,7 @@ msgid "language.selectorLabel"
 msgstr "Language"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:95
+#: src/App.jsx:110
 msgid "emergency.quitPrompt"
 msgstr "Leaving Emergency Mode will stop the seizure timer and voice guide."
 
@@ -428,6 +705,11 @@ msgstr "Mute"
 #: src/pages/EmergencyPage.jsx:57
 msgid "emergency.step3Desc"
 msgstr "Never put anything in their mouth or restrain them. Gently roll onto their side without force as soon as safe."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceCoursesPage.jsx:14
+msgid "resource.courses.title"
+msgstr "Online courses"
 
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:38
@@ -500,12 +782,12 @@ msgid "faq.question4"
 msgstr "Q3: How does the counter work?"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:97
+#: src/App.jsx:112
 msgid "emergency.quitConfirm"
 msgstr "Quit"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:94
+#: src/App.jsx:109
 msgid "emergency.quitTitle"
 msgstr "Quit Emergency Mode?"
 
@@ -589,6 +871,11 @@ msgid "emergency.videoShare"
 msgstr "Share / Save to Photos"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceSocialPage.jsx:67
+msgid "resource.social.title"
+msgstr "Social media"
+
+#. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:276
 #: src/components/FirstAidPlaylist.jsx:277
 msgid "playlist.speed"
@@ -655,6 +942,11 @@ msgid "faq.answer4"
 msgstr "The counter shows the total number of times the app's action buttons have been clicked, across all users."
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:107
+msgid "resource.legal.privacy.v1S4Body"
+msgstr "The First Aid page embeds an educational animation hosted on YouTube (Google), and the Resource view links to external websites including epilepsy.org.hk, Facebook, Instagram, and Linktree. Loading embedded media or following external links is subject to the privacy policies and cookie practices of those third-party providers."
+
+#. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:51
 msgid "whatIs.scienceHeading"
 msgstr "The Science Behind the Seizure"
@@ -663,6 +955,16 @@ msgstr "The Science Behind the Seizure"
 #: src/pages/EmergencyPage.jsx:77
 msgid "emergency.alert5MinDesc"
 msgstr "The seizure has lasted over 5 minutes. Tap the red CALL 999 button immediately and keep protecting their head and airway."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:213
+msgid "resource.legal.terms.v1S7Body"
+msgstr "This application is provided free of charge on an \"as is\" and \"as available\" basis without warranties of any kind, whether express or implied, including merchantability, fitness for a particular purpose, or uninterrupted operation. To the fullest extent permitted by applicable law, EFHK, its directors, staff, volunteers, and contributors shall not be liable for any direct, indirect, incidental, special, or consequential damages or medical outcomes arising from your use of or inability to use the application."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:83
+msgid "resource.legal.privacy.v1S1Body"
+msgstr "This Privacy Policy explains how the EFHK Epilepsy Toolkit web application and Progressive Web App (PWA), operated by the Epilepsy Foundation of Hong Kong (\"EFHK\", \"we\", \"us\"), handles information when you use its seizure first-aid guide (C.A.R.E.), Emergency Mode, offline audio guidance, and EFHK resource links."
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:90
@@ -680,9 +982,24 @@ msgid "install.fallbackAlert"
 msgstr "To install, use your browser's Add to Home Screen option."
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:99
+msgid "resource.legal.privacy.v1S3Body"
+msgstr "To measure the reach of EFHK's public seizure first-aid education, opening the application and tapping the First Aid C.A.R.E. guidance buttons send a lightweight request to EFHK's counter service (epilepsy.org.hk/counter/). This service records the page URL, button action identifier, a randomly generated anonymous browser installation ID (stored in your browser's localStorage), IP address, browser User-Agent, and timestamp. No personal health information or video files are ever included. The counter honors browser Do Not Track (DNT) and Global Privacy Control (Sec-GPC) signals to opt out of visit logging."
+
+#. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:219
 msgid "emergency.loopToggle"
 msgstr "Toggle loop"
+
+#. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:158
+msgid "resource.versionDialog.copyFailed"
+msgstr "Unable to copy automatically"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:205
+msgid "resource.legal.terms.s6Body"
+msgstr "Unless otherwise stated, the EFHK name, logo, first-aid educational copy, voice recordings, and design materials are owned by or licensed to the Epilepsy Foundation of Hong Kong. You are granted a limited, non-exclusive, revocable right to use the application for personal, caregiving, and non-commercial educational purposes. Unauthorized commercial exploitation, modification for misrepresentation, or redistribution of EFHK branding is prohibited."
 
 #. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:224
@@ -695,11 +1012,21 @@ msgid "playlist.deviceVolume"
 msgstr "Use your device's volume buttons to adjust the volume."
 
 #. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:141
+msgid "resource.versionDialog.versionLabel"
+msgstr "Version"
+
+#. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:204
 #: src/components/FirstAidPlaylist.jsx:216
 #: src/components/FirstAidPlaylist.jsx:237
 msgid "playlist.volume"
 msgstr "Volume"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:242
+msgid "resource.legal.websiteLabel"
+msgstr "Website:"
 
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:49

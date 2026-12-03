@@ -1,0 +1,203 @@
+body.page-resource .app-container,
+body.page-resource .app-container * {
+  box-sizing: border-box;
+}
+
+body.page-resource {
+  --surface-color: #FFFFFF;
+  --text-primary: #1C1C1E;
+  --text-secondary: #6E6E73;
+  --efhk-flame: #F57C00;
+  --efhk-flame-light: #FFF0E0;
+  --border-color: #E5E5EA;
+}
+
+body.page-resource .app-container {
+  width: 100%;
+  max-width: var(--page-max-width, 540px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  margin: 0 auto;
+  padding: 0 16px calc(84px + env(safe-area-inset-bottom));
+}
+
+body.page-resource .resource-title {
+  margin: 0;
+  padding: 18px 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--efhk-flame);
+}
+
+body.page-resource .resource-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+body.page-resource .subview-layout .resource-list {
+  padding-top: 16px;
+}
+
+body.page-resource .resource-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--efhk-flame);
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+body.page-resource .resource-item-primary {
+  border: 2px solid var(--efhk-flame);
+  background-color: var(--efhk-flame-light);
+  color: var(--text-primary);
+}
+
+body.page-resource .resource-item-linktree {
+  background-color: #43e660;
+  border-color: #36c950;
+  color: #111111;
+}
+
+body.page-resource .resource-item-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+body.page-resource .resource-social-icon {
+  flex-shrink: 0;
+  display: block;
+}
+
+body.page-resource .coming-soon-card {
+  margin: 24px 0;
+  padding: 36px 20px;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+body.page-resource .coming-soon-icon {
+  font-size: 36px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--efhk-flame-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.page-resource .coming-soon-text {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+body.page-resource .resource-section {
+  margin-top: 24px;
+}
+
+body.page-resource .resource-section-title {
+  margin: 0;
+  padding: 0 0 12px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--efhk-flame);
+}
+
+body.page-resource .resource-legal-card {
+  margin-top: 16px;
+  background: var(--surface-color);
+  border: 1px solid #ece3da;
+  border-radius: 14px;
+  padding: 18px 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  font-size: 14px;
+  line-height: 1.65;
+  color: #333333;
+}
+
+body.page-resource .resource-legal-meta {
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+body.page-resource .resource-legal-callout {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--efhk-flame-light);
+  border-left: 4px solid var(--efhk-flame);
+  color: var(--text-primary);
+}
+
+body.page-resource .resource-legal-callout--warning {
+  background: #fff4f2;
+  border-left-color: #d32f2f;
+}
+
+body.page-resource .resource-legal-callout p {
+  margin: 0;
+}
+
+body.page-resource .resource-legal-card h2 {
+  margin: 18px 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #e65100;
+}
+
+body.page-resource .resource-legal-card p {
+  margin: 0 0 12px;
+}
+
+body.page-resource .resource-legal-card ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+body.page-resource .resource-legal-card li {
+  margin-bottom: 8px;
+}
+
+body.page-resource .resource-legal-card code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  background: #f5f5f7;
+  padding: 1px 5px;
+  border-radius: 4px;
+  word-break: break-all;
+}
+
+body.page-resource .resource-legal-card a {
+  color: #d85c00;
+  font-weight: 600;
+  text-decoration: underline;
+  word-break: break-word;
+}
+
+body.page-resource .resource-legal-contact-list {
+  margin-bottom: 0;
+}

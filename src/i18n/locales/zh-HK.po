@@ -69,6 +69,21 @@ msgid "guide.step1"
 msgstr "保持鎮定，記錄抽搐開始及持續的時間。"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:170
+msgid "resource.legal.terms.s3Consult"
+msgstr "<0>諮詢合資格醫療專業人員：</0>有關診斷、調整藥物或腦癇應對方案，請務必諮詢您的腦神經科醫生、主診醫生或其他合資格醫療專業人員。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:189
+msgid "resource.legal.terms.v1S4Device"
+msgstr "<0>裝置及語音就緒：</0>您須自行確保裝置電量、媒體音量及相機拍攝與離線播放所需的瀏覽器權限運作正常。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:175
+msgid "resource.legal.terms.s3Emergency"
+msgstr "<0>緊急情況：</0>切勿因使用本應用程式而延誤尋求緊急醫療協助。如腦癇發作超過 5 分鐘、連續發作而未完全恢復意識、引致受傷、在水中發作、患者懷孕或呼吸困難、首次發作，或有任何疑問，請立即致電 999（香港）或當地緊急救援服務。"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:55
 msgid "guide.step4"
 msgstr "尋求協助。陪伴患者直至清醒，若發作超過五分鐘請召喚救護車。"
@@ -77,6 +92,16 @@ msgstr "尋求協助。陪伴患者直至清醒，若發作超過五分鐘請召
 #: src/pages/GuideSubViewPage.jsx:72
 msgid "whatIs.ambulanceFirst"
 msgstr "<0>首次發作（或病史不明）：</0>若患者過往沒有腦癇症病史，突然發作可能是中風、頭部創傷或嚴重感染等其他緊急危疾的警號。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:140
+msgid "resource.legal.terms.v1Callout"
+msgstr "<0>重要醫療及緊急聲明：</0>本應用程式僅供公眾教育及急性腦癇急救參考用途，<1>並非醫療儀器</1>，亦不能取代專業醫療意見或緊急救援服務。如遇緊急醫療情況，請立即<2>致電 999（香港）</2>或當地緊急求助電話。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:165
+msgid "resource.legal.terms.v1S3NoAdvice"
+msgstr "<0>非醫療意見：</0>本應用程式內的所有文字、語音提示及動畫僅供一般公眾教育及腦癇急救意識推廣用途，並不構成醫療建議、診斷或治療，亦不會建立醫患關係。"
 
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:74
@@ -89,9 +114,19 @@ msgid "whatIs.ambulancePregnancy"
 msgstr "<0>懷孕或患有其他嚴重疾病：</0>孕婦發作可能會影響胎兒的氧氣供應，或屬致命併發症（如子癇症）的徵兆；患有糖尿病或心臟病等長期病患者亦需盡快接受醫療評估。"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:75
+msgid "resource.legal.privacy.v1Callout"
+msgstr "<0>私隱優先設計：</0>本應用程式無需註冊帳戶，亦不會收集個人健康記錄。您在緊急模式錄製的任何腦癇發作影片僅保留於您的個人裝置上，<1>絕不會上傳至香港腦癇基金會伺服器</1>。"
+
+#. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:71
 msgid "whatIs.ambulanceRepeated"
 msgstr "<0>連續發作：</0>患者尚未完全恢復清醒便再次抽搐，令大腦完全沒有復原的空間。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:184
+msgid "resource.legal.terms.s4Video"
+msgstr "<0>尊重私隱的錄影原則：</0>如您於緊急模式錄製發作影片以供覆診參考，請尊重發作人士的尊嚴、意願及私隱，並僅與適當的照顧者或醫療專業人員分享影片。"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:54
@@ -180,10 +215,50 @@ msgid "faq.summary"
 msgstr "❓ 常見問題 (FAQ)"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:19
+msgid "resource.hub.social"
+msgstr "🌐 社交媒體"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:39
+msgid "resource.website"
+msgstr "🏠 香港腦癎基金會 (官方網站)"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:115
+msgid "resource.aboutToolkit.version"
+msgstr "🏷️ 版本"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:23
+msgid "resource.hub.donate"
+msgstr "💖 捐款支持"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:42
 #: src/pages/GuideSubViewPage.jsx:19
 msgid "whatIs.summary"
 msgstr "💡 什麼是「守、望、相、助」"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:107
+msgid "resource.aboutToolkit.terms"
+msgstr "📄 應用程式使用條款"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:20
+msgid "resource.hub.events"
+msgstr "📅 最新活動"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:22
+msgid "resource.hub.courses"
+msgstr "📚 網上課程"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:24
+msgid "resource.hub.contact"
+msgstr "📞 聯絡我們"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:41
@@ -207,9 +282,19 @@ msgid "emergency.videoModalTitle"
 msgstr "📹 已錄製發作影片"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:99
+msgid "resource.aboutToolkit.privacy"
+msgstr "🔒 應用程式私隱政策"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:188
 msgid "footer.linkLabel"
 msgstr "🔗 了解更多 Epilepsy Foundation HK"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:84
+msgid "resource.moreLinks"
+msgstr "🔗 更多連結 (More Links)"
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:273
@@ -222,10 +307,85 @@ msgid "emergency.alert5MinTitle"
 msgstr "🚨 超過 5 分鐘緊急警告"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:146
+msgid "resource.legal.terms.s1Title"
+msgstr "1. 接納條款"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:81
+msgid "resource.legal.privacy.s1Title"
+msgstr "1. 適用範圍及簡介"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:154
+msgid "resource.legal.terms.s2Title"
+msgstr "2. 關於本應用程式及預期用途"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:89
+msgid "resource.legal.privacy.v1S2Title"
+msgstr "2. 緊急模式相機、影片及離線語音"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:97
+msgid "resource.legal.privacy.v1S3Title"
+msgstr "3. 匿名使用統計及點擊計數器"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:162
+msgid "resource.legal.terms.s3Title"
+msgstr "3. 醫療免責聲明"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:105
+msgid "resource.legal.privacy.v1S4Title"
+msgstr "4. 第三方嵌入內容及外部連結"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:181
+msgid "resource.legal.terms.v1S4Title"
+msgstr "4. 使用者責任"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:113
+msgid "resource.legal.privacy.v1S5Title"
+msgstr "5. 本機瀏覽器資料控制與您的權利"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:195
+msgid "resource.legal.terms.s5Title"
+msgstr "5. 第三方服務及外部連結"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:203
+msgid "resource.legal.terms.s6Title"
+msgstr "6. 知識產權及許可用途"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:121
+msgid "resource.legal.privacy.v1S6Title"
+msgstr "6. 政策更新及概以英文版本為準"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:211
+msgid "resource.legal.terms.s7Title"
+msgstr "7. 免責保證及責任限制"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:219
+msgid "resource.legal.terms.s8Title"
+msgstr "8. 條款修訂、管轄法律及準據語言"
+
+#. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:47
 #: src/pages/FirstAidPage.jsx:28
 msgid "action.safe"
 msgstr "望"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:91
+msgid "resource.aboutToolkit.title"
+msgstr "關於「腦癎錦囊」"
 
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:102
@@ -248,6 +408,21 @@ msgid "setup.androidLabel"
 msgstr "Android："
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:47
+msgid "resource.legal.privacy.title"
+msgstr "應用程式私隱政策"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:48
+msgid "resource.legal.terms.title"
+msgstr "應用程式使用條款"
+
+#. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:133
+msgid "resource.versionDialog.title"
+msgstr "應用程式版本"
+
+#. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:48
 #: src/pages/FirstAidPage.jsx:34
 msgid "action.safeShort"
@@ -267,6 +442,21 @@ msgstr "返回急救"
 #: src/pages/FirstAidPage.jsx:105
 msgid "app.title"
 msgstr "Be Aware n' Be Around"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:115
+msgid "resource.legal.privacy.v1S5Body"
+msgstr "由於本應用程式僅於您的瀏覽器本機儲存匿名安裝識別碼及離線 PWA 快取檔案，您可隨時清除瀏覽器網站資料或解除安裝 PWA，以移除所有本機檔案。如對香港《個人資料（私隱）條例》（第 486 章）有任何查詢或要求，請透過以下方式聯絡本會。"
+
+#. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:145
+msgid "resource.versionDialog.builtLabel"
+msgstr "建置時間"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:148
+msgid "resource.legal.terms.s1Body"
+msgstr "閣下存取、安裝或使用由香港腦癇基金會（「本會」）提供的「腦癎錦囊」（「守望相助」）網頁應用程式及漸進式網頁應用程式（PWA），即表示同意受本使用條款約束。如閣下不同意本條款，請停止使用本應用程式。"
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:40
@@ -291,7 +481,7 @@ msgid "action.stayShort"
 msgstr "守候計時"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:96
+#: src/App.jsx:111
 msgid "emergency.quitCancel"
 msgstr "取消"
 
@@ -301,10 +491,35 @@ msgid "counter.label"
 msgstr "點擊次數"
 
 #. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:176
+msgid "resource.versionDialog.close"
+msgstr "關閉"
+
+#. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:332
 #: src/components/InfoPanel.jsx:38
 msgid "dialog.close"
 msgstr "關閉"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceCoursesPage.jsx:20
+msgid "resource.courses.comingSoon"
+msgstr "即將推出"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:229
+msgid "resource.legal.contactTitle"
+msgstr "聯絡我們"
+
+#. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:157
+msgid "resource.versionDialog.copied"
+msgstr "已複製版本資訊"
+
+#. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:168
+msgid "resource.versionDialog.copy"
+msgstr "複製"
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:61
@@ -319,13 +534,40 @@ msgstr "教育模式"
 
 #. js-lingui-explicit-id
 #: src/components/AppHeader.jsx:72
+#: src/components/AppVersionDialog.jsx:110
+#: src/components/AppVersionDialog.jsx:136
 msgid "header.brandTitle"
 msgstr "腦癎錦囊"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:156
+msgid "resource.legal.terms.v1S2Body"
+msgstr "香港腦癇基金會為香港非牟利慈善機構，致力支援腦癇症患者、照顧者及推廣公眾教育。本免費應用程式提供急性腦癇急救教育（守望相助）、緊急模式工具（發作計時器、離線循環語音提示、999 緊急致電捷徑及本機發作影片錄製）以及本會資源連結。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:221
+msgid "resource.legal.terms.s8Body"
+msgstr "香港腦癇基金會可隨時更新本使用條款，或修改／停止提供本應用程式的任何功能；條款生效後繼續使用即表示同意修訂後的條款。本條款受香港特別行政區法律管轄並按其詮釋。本條款備有繁體中文、簡體中文及英文版本；如英文版本與中文版本有任何歧義或不一致之處，概以英文版本為準。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:123
+msgid "resource.legal.privacy.v1S6Body"
+msgstr "本會可因應功能更新或法律要求不時修訂本私隱政策。本私隱政策提供繁體中文、簡體中文及英文版本；如中英文版本有任何歧異或不一致，概以英文版本為準。"
 
 #. js-lingui-explicit-id
 #: src/components/EmergencyVideoModal.jsx:66
 msgid "emergency.videoShareTitle"
 msgstr "EFHK 腦癇發作錄影記錄"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:238
+msgid "resource.legal.emailLabel"
+msgstr "電郵："
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:197
+msgid "resource.legal.terms.v1S5Body"
+msgstr "嵌入的 YouTube 影片及外部連結（包括本會社交媒體專頁及 Linktree）僅為方便使用而提供；本會無法控制第三方平台的可用性、安全性或內容，亦不就此承擔責任。"
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:62
@@ -352,6 +594,26 @@ msgstr "緊急行動"
 #: src/components/AppHeader.jsx:68
 msgid "organization.logoAlt"
 msgstr "香港腦癇基金會"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:244
+msgid "resource.legal.contactPageLink"
+msgstr "香港腦癇基金會 — 聯絡我們"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:67
+msgid "resource.legal.privacy.operator"
+msgstr "香港腦癇基金會（EFHK）· 腦癎錦囊（守望相助）"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:132
+msgid "resource.legal.terms.operator"
+msgstr "香港腦癇基金會（EFHK）· 腦癎錦囊（守望相助）"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:30
+msgid "resource.title"
+msgstr "香港腦癇基金會 資源中心"
 
 #. js-lingui-explicit-id
 #: src/components/BottomNav.jsx:19
@@ -384,6 +646,21 @@ msgid "setup.operateHeading"
 msgstr "如何操作"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:21
+msgid "resource.hub.about"
+msgstr "ℹ️ 關於我們"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:91
+msgid "resource.legal.privacy.v1S2Body"
+msgstr "如您選擇於緊急模式錄製腦癇發作影片以供醫生參考，影片僅透過您的裝置相機拍攝並暫存於裝置瀏覽器記憶體中，直至您手動下載或經系統分享功能儲存。所錄製影片絕不會上傳至本會或任何外部伺服器。內置急救語音導引及應用程式資源會由 PWA Service Worker 快取於本機，以支援離線使用。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:231
+msgid "resource.legal.contactIntro"
+msgstr "如對本文件或「腦癎錦囊」有任何查詢，請聯絡香港腦癇基金會："
+
+#. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:104
 msgid "faq.answer3"
 msgstr "首次成功載入後，安裝此 PWA 或加入主畫面即可離線使用。"
@@ -400,7 +677,7 @@ msgid "language.selectorLabel"
 msgstr "語言"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:95
+#: src/App.jsx:110
 msgid "emergency.quitPrompt"
 msgstr "離開緊急模式會停止發作計時器同語音指引。"
 
@@ -428,6 +705,11 @@ msgstr "靜音"
 #: src/pages/EmergencyPage.jsx:57
 msgid "emergency.step3Desc"
 msgstr "切勿塞任何物品入口或強行按壓；安全且不勉強用力時，輕輕翻側至復原臥式。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceCoursesPage.jsx:14
+msgid "resource.courses.title"
+msgstr "網上課程"
 
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:38
@@ -500,12 +782,12 @@ msgid "faq.question4"
 msgstr "Q3: 為什麼點擊次數沒有立即更新？"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:97
+#: src/App.jsx:112
 msgid "emergency.quitConfirm"
 msgstr "退出"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:94
+#: src/App.jsx:109
 msgid "emergency.quitTitle"
 msgstr "退出緊急模式？"
 
@@ -589,6 +871,11 @@ msgid "emergency.videoShare"
 msgstr "分享／存至相簿"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceSocialPage.jsx:67
+msgid "resource.social.title"
+msgstr "社交媒體"
+
+#. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:276
 #: src/components/FirstAidPlaylist.jsx:277
 msgid "playlist.speed"
@@ -655,6 +942,11 @@ msgid "faq.answer4"
 msgstr "計數器顯示所有用戶按過應用程式動作按鍵的總次數。"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:107
+msgid "resource.legal.privacy.v1S4Body"
+msgstr "急救指南頁面嵌入了託管於 YouTube（Google）的教育動畫，而資源頁面亦提供前往 epilepsy.org.hk、Facebook、Instagram 及 Linktree 等外部網站的連結。載入嵌入媒體或點擊外部連結須受該等第三方平台的私隱政策及 Cookie 做法約束。"
+
+#. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:51
 msgid "whatIs.scienceHeading"
 msgstr "發作背後的科學原理"
@@ -663,6 +955,16 @@ msgstr "發作背後的科學原理"
 #: src/pages/EmergencyPage.jsx:77
 msgid "emergency.alert5MinDesc"
 msgstr "抽搐已超過 5 分鐘，請立即按下方紅色按鈕致電 999 召喚救護車，並繼續保護患者頭部及保持氣道暢通。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:213
+msgid "resource.legal.terms.v1S7Body"
+msgstr "本應用程式按「現況」及「現有」基礎免費提供，不附帶任何明示或暗示的保證（包括適銷性、特定用途適用性或服務不中斷等）。在適用法律允許的最大範圍內，香港腦癇基金會及其董事、職員、義工及貢獻者概不對因使用或無法使用本應用程式而引致的任何直接、間接、附帶、特殊或相應損害或醫療結果承擔任何責任。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:83
+msgid "resource.legal.privacy.v1S1Body"
+msgstr "本私隱政策說明由香港腦癇基金會（下稱「本會」或「我們」）營運的「腦癎錦囊」網頁應用程式及漸進式網頁應用程式（PWA），於您使用急性腦癇急救指南（守望相助）、緊急模式、離線語音提示及本會資源連結時如何處理相關資訊。"
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:90
@@ -680,9 +982,24 @@ msgid "install.fallbackAlert"
 msgstr "請使用瀏覽器的「加入主畫面」選項安裝。"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:99
+msgid "resource.legal.privacy.v1S3Body"
+msgstr "為了解本會公眾腦癇急救教育的推廣成效，當您開啟本應用程式或點擊急救指南「守望相助」按鈕時，系統會向本會計數器服務（epilepsy.org.hk/counter/）發送輕量級統計請求，記錄頁面網址、按鈕動作代碼、隨機產生的匿名瀏覽器安裝識別碼（儲存於瀏覽器 localStorage）、IP 位址、瀏覽器 User-Agent 及時間戳記。此過程絕不包含任何個人健康資料或影片檔案。計數器亦會尊重瀏覽器的「請勿追蹤」（DNT）及「全球私隱控制」（Sec-GPC）訊號，停用瀏覽記錄。"
+
+#. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:219
 msgid "emergency.loopToggle"
 msgstr "循環播放"
+
+#. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:158
+msgid "resource.versionDialog.copyFailed"
+msgstr "無法自動複製"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:205
+msgid "resource.legal.terms.s6Body"
+msgstr "除非另有說明，本會名稱、標誌、急救教育內容、語音錄音及設計素材均歸香港腦癇基金會所有或獲授權使用。本會授予您有限、非專有、可撤銷的權利，僅供個人、照顧者及非商業教育用途使用本應用程式。未經授權不得作商業利用、篡改以致誤導或再分發本會品牌素材。"
 
 #. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:224
@@ -695,11 +1012,21 @@ msgid "playlist.deviceVolume"
 msgstr "請使用裝置的音量按鍵調整音量。"
 
 #. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:141
+msgid "resource.versionDialog.versionLabel"
+msgstr "版本"
+
+#. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:204
 #: src/components/FirstAidPlaylist.jsx:216
 #: src/components/FirstAidPlaylist.jsx:237
 msgid "playlist.volume"
 msgstr "音量"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:242
+msgid "resource.legal.websiteLabel"
+msgstr "網站："
 
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:49

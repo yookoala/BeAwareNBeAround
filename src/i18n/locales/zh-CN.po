@@ -69,6 +69,21 @@ msgid "guide.step1"
 msgstr "保持镇定，记录抽搐开始及持续的时间。"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:170
+msgid "resource.legal.terms.s3Consult"
+msgstr "<0>咨询合资格医疗专业人员：</0>有关诊断、调整药物或癫痫应对方案，请务必咨询您的神经科医生、主治医生或其他合资格医疗专业人员。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:189
+msgid "resource.legal.terms.v1S4Device"
+msgstr "<0>设备及语音就绪：</0>您须自行确保设备电量、媒体音量以及相机拍摄与离线播放所需的浏览器权限运作正常。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:175
+msgid "resource.legal.terms.s3Emergency"
+msgstr "<0>紧急情况：</0>切勿因使用本应用程序而延误寻求紧急医疗协助。如癫痫发作超过 5 分钟、连续发作而未完全恢复意识、导致受伤、在水中发作、患者怀孕或呼吸困难、首次发作，或有任何疑问，请立即拨打 999（香港）或当地紧急救援服务。"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:55
 msgid "guide.step4"
 msgstr "寻求协助。陪伴患者直至清醒，若超过五分钟请召唤救护车。"
@@ -77,6 +92,16 @@ msgstr "寻求协助。陪伴患者直至清醒，若超过五分钟请召唤救
 #: src/pages/GuideSubViewPage.jsx:72
 msgid "whatIs.ambulanceFirst"
 msgstr "<0>首次发作（或病史不明）：</0>若患者此前没有癫痫病史，突发抽搐可能是脑卒中（中风）、颅脑外伤或严重感染等其他急危重症的预警信号。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:140
+msgid "resource.legal.terms.v1Callout"
+msgstr "<0>重要医疗及紧急声明：</0>本应用程序仅供公众教育及急性癫痫急救参考用途，<1>并非医疗器械</1>，亦不能取代专业医疗意见或紧急救援服务。如遇紧急医疗情况，请立即<2>致电 999（香港）</2>或当地紧急求助电话。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:165
+msgid "resource.legal.terms.v1S3NoAdvice"
+msgstr "<0>非医疗意见：</0>本应用程序内的所有文字、语音提示及动画仅供一般公众教育及癫痫急救意识推广用途，并不构成医疗建议、诊断或治疗，亦不会建立医患关系。"
 
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:74
@@ -89,9 +114,19 @@ msgid "whatIs.ambulancePregnancy"
 msgstr "<0>孕妇或患有其他严重基础疾病：</0>孕期发作可能影响胎儿供氧，或是子痫等危及生命的并发症表现；糖尿病或心脏病患者发作后同样需要及时接受医疗检查。"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:75
+msgid "resource.legal.privacy.v1Callout"
+msgstr "<0>隐私优先设计：</0>本应用程序无需注册账号，亦不会收集个人健康记录。您在紧急模式录制的任何癫痫发作视频仅保留于您的个人设备上，<1>绝不会上传至香港脑痫基金会服务器</1>。"
+
+#. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:71
 msgid "whatIs.ambulanceRepeated"
 msgstr "<0>连续发作：</0>患者尚未完全恢复意识便再次发作，大脑得不到任何恢复时间。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:184
+msgid "resource.legal.terms.s4Video"
+msgstr "<0>尊重隐私的录像原则：</0>如您在紧急模式录制发作视频以供复诊参考，请尊重发作人士的尊严、意愿及隐私，并仅与适当的照护者或医疗专业人员分享视频。"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:54
@@ -180,10 +215,50 @@ msgid "faq.summary"
 msgstr "❓ 常见问题 (FAQ)"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:19
+msgid "resource.hub.social"
+msgstr "🌐 社交媒体"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:39
+msgid "resource.website"
+msgstr "🏠 香港脑痫基金会 (官方网站)"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:115
+msgid "resource.aboutToolkit.version"
+msgstr "🏷️ 版本"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:23
+msgid "resource.hub.donate"
+msgstr "💖 捐款支持"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:42
 #: src/pages/GuideSubViewPage.jsx:19
 msgid "whatIs.summary"
 msgstr "💡 什么是「守、望、相、助」"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:107
+msgid "resource.aboutToolkit.terms"
+msgstr "📄 应用程序使用条款"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:20
+msgid "resource.hub.events"
+msgstr "📅 最新活动"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:22
+msgid "resource.hub.courses"
+msgstr "📚 网上课程"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:24
+msgid "resource.hub.contact"
+msgstr "📞 联系我们"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:41
@@ -207,9 +282,19 @@ msgid "emergency.videoModalTitle"
 msgstr "📹 已录制发作视频"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:99
+msgid "resource.aboutToolkit.privacy"
+msgstr "🔒 应用程序隐私政策"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:188
 msgid "footer.linkLabel"
 msgstr "🔗 了解更多 Epilepsy Foundation HK"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:84
+msgid "resource.moreLinks"
+msgstr "🔗 更多链接 (More Links)"
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:273
@@ -222,10 +307,85 @@ msgid "emergency.alert5MinTitle"
 msgstr "🚨 超过 5 分钟紧急警告"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:146
+msgid "resource.legal.terms.s1Title"
+msgstr "1. 接受条款"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:81
+msgid "resource.legal.privacy.s1Title"
+msgstr "1. 适用范围及简介"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:154
+msgid "resource.legal.terms.s2Title"
+msgstr "2. 关于本应用程序及预期用途"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:89
+msgid "resource.legal.privacy.v1S2Title"
+msgstr "2. 紧急模式相机、视频及离线语音"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:97
+msgid "resource.legal.privacy.v1S3Title"
+msgstr "3. 匿名使用统计及点击计数器"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:162
+msgid "resource.legal.terms.s3Title"
+msgstr "3. 医疗免责声明"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:105
+msgid "resource.legal.privacy.v1S4Title"
+msgstr "4. 第三方嵌入内容及外部链接"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:181
+msgid "resource.legal.terms.v1S4Title"
+msgstr "4. 用户责任"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:113
+msgid "resource.legal.privacy.v1S5Title"
+msgstr "5. 本地浏览器数据控制与您的权利"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:195
+msgid "resource.legal.terms.s5Title"
+msgstr "5. 第三方服务及外部链接"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:203
+msgid "resource.legal.terms.s6Title"
+msgstr "6. 知识产权及许可用途"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:121
+msgid "resource.legal.privacy.v1S6Title"
+msgstr "6. 政策更新及概以英文版本为准"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:211
+msgid "resource.legal.terms.s7Title"
+msgstr "7. 免责保证及责任限制"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:219
+msgid "resource.legal.terms.s8Title"
+msgstr "8. 条款修订、管辖法律及准据语言"
+
+#. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:47
 #: src/pages/FirstAidPage.jsx:28
 msgid "action.safe"
 msgstr "望"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:91
+msgid "resource.aboutToolkit.title"
+msgstr "关于「癫痫锦囊」"
 
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:102
@@ -248,6 +408,21 @@ msgid "setup.androidLabel"
 msgstr "Android："
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:47
+msgid "resource.legal.privacy.title"
+msgstr "应用程序隐私政策"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:48
+msgid "resource.legal.terms.title"
+msgstr "应用程序使用条款"
+
+#. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:133
+msgid "resource.versionDialog.title"
+msgstr "应用程序版本"
+
+#. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:48
 #: src/pages/FirstAidPage.jsx:34
 msgid "action.safeShort"
@@ -267,6 +442,21 @@ msgstr "返回急救"
 #: src/pages/FirstAidPage.jsx:105
 msgid "app.title"
 msgstr "Be Aware n' Be Around"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:115
+msgid "resource.legal.privacy.v1S5Body"
+msgstr "由于本应用程序仅在您的浏览器本地存储匿名安装识别码及离线 PWA 缓存文件，您可随时清除浏览器网站数据或卸载 PWA，以移除所有本地文件。如对香港《个人资料（私隐）条例》（第 486 章）有任何查询或要求，请通过以下方式联系本会。"
+
+#. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:145
+msgid "resource.versionDialog.builtLabel"
+msgstr "构建时间"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:148
+msgid "resource.legal.terms.s1Body"
+msgstr "您访问、安装或使用由香港脑痫基金会（“本会”）提供的“癫痫锦囊”（“守望相助”）网页应用程序及渐进式网页应用程序（PWA），即表示同意受本使用条款约束。如您不同意本条款，请停止使用本应用程序。"
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:40
@@ -291,7 +481,7 @@ msgid "action.stayShort"
 msgstr "守候计时"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:96
+#: src/App.jsx:111
 msgid "emergency.quitCancel"
 msgstr "取消"
 
@@ -301,10 +491,35 @@ msgid "counter.label"
 msgstr "点击次数"
 
 #. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:176
+msgid "resource.versionDialog.close"
+msgstr "关闭"
+
+#. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:332
 #: src/components/InfoPanel.jsx:38
 msgid "dialog.close"
 msgstr "关闭"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceCoursesPage.jsx:20
+msgid "resource.courses.comingSoon"
+msgstr "即将推出"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:229
+msgid "resource.legal.contactTitle"
+msgstr "联系我们"
+
+#. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:157
+msgid "resource.versionDialog.copied"
+msgstr "已复制版本信息"
+
+#. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:168
+msgid "resource.versionDialog.copy"
+msgstr "复制"
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:61
@@ -319,13 +534,40 @@ msgstr "教育模式"
 
 #. js-lingui-explicit-id
 #: src/components/AppHeader.jsx:72
+#: src/components/AppVersionDialog.jsx:110
+#: src/components/AppVersionDialog.jsx:136
 msgid "header.brandTitle"
 msgstr "癫痫锦囊"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:156
+msgid "resource.legal.terms.v1S2Body"
+msgstr "香港脑痫基金会为香港非营利慈善机构，致力支持癫痫症患者、照顾者及推广公众教育。本免费应用程序提供急性癫痫急救教育（守望相助）、紧急模式工具（发作计时器、离线循环语音提示、999 紧急致电捷径及本地发作视频录制）以及本会资源链接。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:221
+msgid "resource.legal.terms.s8Body"
+msgstr "香港脑痫基金会可随时更新本使用条款，或修改／停止提供本应用程序的任何功能；条款生效后继续使用即表示同意修订后的条款。本条款受香港特别行政区法律管辖并按其解释。本条款提供繁体中文、简体中文及英文版本；如英文版本与中文版本有任何歧义或不一致之处，概以英文版本为准。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:123
+msgid "resource.legal.privacy.v1S6Body"
+msgstr "本会可因应功能更新或法律要求不时修订本隐私政策。本隐私政策提供繁体中文、简体中文及英文版本；如中英文版本有任何歧义或不一致，概以英文版本为准。"
 
 #. js-lingui-explicit-id
 #: src/components/EmergencyVideoModal.jsx:66
 msgid "emergency.videoShareTitle"
 msgstr "EFHK 癫痫发作录像记录"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:238
+msgid "resource.legal.emailLabel"
+msgstr "邮箱："
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:197
+msgid "resource.legal.terms.v1S5Body"
+msgstr "嵌入的 YouTube 视频及外部链接（包括本会社交媒体主页及 Linktree）仅为方便使用而提供；本会无法控制第三方平台的可用性、安全性或内容，亦不就此承担责任。"
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:62
@@ -352,6 +594,26 @@ msgstr "紧急行动"
 #: src/components/AppHeader.jsx:68
 msgid "organization.logoAlt"
 msgstr "香港脑痫基金会"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:244
+msgid "resource.legal.contactPageLink"
+msgstr "香港脑痫基金会 — 联系我们"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:67
+msgid "resource.legal.privacy.operator"
+msgstr "香港脑痫基金会（EFHK）· 癫痫锦囊（守望相助）"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:132
+msgid "resource.legal.terms.operator"
+msgstr "香港脑痫基金会（EFHK）· 癫痫锦囊（守望相助）"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:30
+msgid "resource.title"
+msgstr "香港癫痫基金会 资源中心"
 
 #. js-lingui-explicit-id
 #: src/components/BottomNav.jsx:19
@@ -384,6 +646,21 @@ msgid "setup.operateHeading"
 msgstr "如何操作"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:21
+msgid "resource.hub.about"
+msgstr "ℹ️ 关于我们"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:91
+msgid "resource.legal.privacy.v1S2Body"
+msgstr "如您选择在紧急模式录制癫痫发作视频以供医生参考，视频仅通过您的设备相机拍摄并暂存于设备浏览器内存中，直至您手动下载或经系统分享功能保存。所录制视频绝不会上传至本会或任何外部服务器。内置急救语音导引及应用程序资源会由 PWA Service Worker 缓存于本地，以支持离线使用。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:231
+msgid "resource.legal.contactIntro"
+msgstr "如对本文件或“癫痫锦囊”有任何咨询，请联系香港脑痫基金会："
+
+#. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:104
 msgid "faq.answer3"
 msgstr "首次成功加载后，安装此 PWA 或加入主屏幕即可离线使用。"
@@ -400,7 +677,7 @@ msgid "language.selectorLabel"
 msgstr "语言"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:95
+#: src/App.jsx:110
 msgid "emergency.quitPrompt"
 msgstr "离开紧急模式将停止发作计时器和语音指引。"
 
@@ -428,6 +705,11 @@ msgstr "静音"
 #: src/pages/EmergencyPage.jsx:57
 msgid "emergency.step3Desc"
 msgstr "切勿往嘴里塞任何东西或强行按压；安全且不强行用力时，轻轻翻身侧卧。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceCoursesPage.jsx:14
+msgid "resource.courses.title"
+msgstr "网上课程"
 
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:38
@@ -500,12 +782,12 @@ msgid "faq.question4"
 msgstr "Q3: 为什么点击次数没有立即更新？"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:97
+#: src/App.jsx:112
 msgid "emergency.quitConfirm"
 msgstr "退出"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:94
+#: src/App.jsx:109
 msgid "emergency.quitTitle"
 msgstr "退出紧急模式？"
 
@@ -589,6 +871,11 @@ msgid "emergency.videoShare"
 msgstr "分享／存至相册"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceSocialPage.jsx:67
+msgid "resource.social.title"
+msgstr "社交媒体"
+
+#. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:276
 #: src/components/FirstAidPlaylist.jsx:277
 msgid "playlist.speed"
@@ -655,6 +942,11 @@ msgid "faq.answer4"
 msgstr "计数器显示所有用户点击过应用动作按钮的总次数。"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:107
+msgid "resource.legal.privacy.v1S4Body"
+msgstr "急救指南页面嵌入了托管于 YouTube（Google）的教育动画，而资源页面亦提供前往 epilepsy.org.hk、Facebook、Instagram 及 Linktree 等外部网站的链接。加载嵌入媒体或点击外部链接须受该等第三方平台的隐私政策及 Cookie 做法约束。"
+
+#. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:51
 msgid "whatIs.scienceHeading"
 msgstr "癫痫发作背后的科学原理"
@@ -663,6 +955,16 @@ msgstr "癫痫发作背后的科学原理"
 #: src/pages/EmergencyPage.jsx:77
 msgid "emergency.alert5MinDesc"
 msgstr "抽搐已超过 5 分钟，请立即点击下方红色按钮呼叫救护车，并继续保护患者头部与呼吸道通畅。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:213
+msgid "resource.legal.terms.v1S7Body"
+msgstr "本应用程序按「现状」及「现有」基础免费提供，不附带任何明示或暗示的保证（包括适销性、特定用途适用性或服务不中断等）。在适用法律允许的最大范围内，香港脑痫基金会及其董事、职员、义工及贡献者概不对因使用或无法使用本应用程序而引致的任何直接、间接、附带、特殊或相应损害或医疗结果承担任何责任。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:83
+msgid "resource.legal.privacy.v1S1Body"
+msgstr "本隐私政策说明由香港脑痫基金会（下称「本会」或「我们」）运营的「癫痫锦囊」网页应用程序及渐进式网页应用程序（PWA），在您使用急性癫痫急救指南（守望相助）、紧急模式、离线语音提示及本会资源链接时如何处理相关信息。"
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:90
@@ -680,9 +982,24 @@ msgid "install.fallbackAlert"
 msgstr "请使用浏览器的「加入主屏幕」选项安装。"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:99
+msgid "resource.legal.privacy.v1S3Body"
+msgstr "为了解本会公众癫痫急救教育的推广成效，当您打开本应用程序或点击急救指南「守望相助」按钮时，系统会向本会计数器服务（epilepsy.org.hk/counter/）发送轻量级统计请求，记录页面网址、按钮动作代码、随机生成的匿名浏览器安装识别码（存储于浏览器 localStorage）、IP 地址、浏览器 User-Agent 及时间戳。此过程绝不包含任何个人健康资料或视频文件。计数器亦会尊重浏览器的「请勿追踪」（DNT）及「全球隐私控制」（Sec-GPC）信号，停用访问记录。"
+
+#. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:219
 msgid "emergency.loopToggle"
 msgstr "循环播放"
+
+#. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:158
+msgid "resource.versionDialog.copyFailed"
+msgstr "无法自动复制"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:205
+msgid "resource.legal.terms.s6Body"
+msgstr "除非另有说明，本会名称、标志、急救教育内容、语音录音及设计素材均归香港脑痫基金会所有或获授权使用。本会授予您有限、非专有、可撤销的权利，仅供个人、照护者及非商业教育用途使用本应用程序。未经授权不得作商业利用、篡改以致误导或再分发本会品牌素材。"
 
 #. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:224
@@ -695,11 +1012,21 @@ msgid "playlist.deviceVolume"
 msgstr "请使用设备的音量按键调整音量。"
 
 #. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:141
+msgid "resource.versionDialog.versionLabel"
+msgstr "版本"
+
+#. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:204
 #: src/components/FirstAidPlaylist.jsx:216
 #: src/components/FirstAidPlaylist.jsx:237
 msgid "playlist.volume"
 msgstr "音量"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:242
+msgid "resource.legal.websiteLabel"
+msgstr "网站："
 
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:49
