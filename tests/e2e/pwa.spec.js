@@ -33,6 +33,82 @@ test('precaches every locale recording under a relative asset path', async ({ re
     }
   }
   expect(swSource).not.toContain('"/resources/');
+  expect(swSource).toContain('icon-192.png');
+  expect(swSource).toContain('icon-512.png');
+  expect(swSource).toContain('skipWaiting');
+  expect(swSource).toContain('clientsClaim');
+  expect(swSource).toContain('cleanupOutdatedCaches');
+  expect(swSource).toContain('sw-range-requests.js');
+
+  const rangeScript = await request.get('/sw-range-requests.js');
+  expect(rangeScript.ok()).toBeTruthy();
+
+  const urls = [...swSource.matchAll(/url:"([^"]+)"/g)].map((m) => m[1]);
+  expect(new Set(urls).size).toBe(urls.length);
+});
+
+test('serves 206 Partial Content with Content-Range for precached audio and supports offline seeking and SW-bypass fallback', async ({ page, context }) => {
+  await page.goto('/');
+
+  const expectedPaths = RECORDING_NAMES.flatMap((name) => RECORDING_LOCALES.map((locale) => `/resources/${name}-${locale}.mp3`));
+  await expect
+    .poll(async () => page.evaluate(async (paths) => {
+      const registration = await navigator.serviceWorker.ready;
+      if (!registration.active || !navigator.serviceWorker.controller) return 0;
+      const cached = new Set();
+      for (const cacheName of await caches.keys()) {
+        const cache = await caches.open(cacheName);
+        for (const request of await cache.keys()) cached.add(new URL(request.url).pathname);
+      }
+      return paths.filter((path) => cached.has(path)).length;
+    }, expectedPaths), { timeout: 20000 })
+    .toBe(expectedPaths.length);
+
+  // Go offline WITHOUT reloading (matching real user flow after initial load).
+  await context.setOffline(true);
+  await page.route('**/resources/*.mp3', (route) => route.abort());
+
+  // 1. Verify Safari/WebKit Range probe (bytes=0-1) returns 206 Partial Content.
+  const probe = await page.evaluate(async () => {
+    const res = await fetch('/resources/track1-zh-HK.mp3', { headers: { Range: 'bytes=0-1' } });
+    const buf = await res.arrayBuffer();
+    return {
+      status: res.status,
+      contentRange: res.headers.get('content-range'),
+      acceptRanges: res.headers.get('accept-ranges'),
+      contentLength: res.headers.get('content-length'),
+      byteLength: buf.byteLength,
+    };
+  });
+  expect(probe.status).toBe(206);
+  expect(probe.contentRange).toMatch(/^bytes 0-1\/\d+$/);
+  expect(probe.acceptRanges).toBe('bytes');
+  expect(probe.contentLength).toBe('2');
+  expect(probe.byteLength).toBe(2);
+
+  // 2. Verify playback & seeking work offline without reloading.
+  await page.locator('.playlist-row-1').click();
+  await expect(page.locator('.button-1')).toHaveClass(/playing/, { timeout: 20000 });
+  await page.locator('.playlist-seek-range').fill('10');
+  await page.locator('.playlist-seek-range').dispatchEvent('change');
+  await expect
+    .poll(async () => {
+      const text = await page.getAttribute('.playlist-seek-range', 'aria-valuetext');
+      const match = /^(\d+):(\d{2})\s*\//.exec(text || '');
+      return match ? Number(match[1]) * 60 + Number(match[2]) : 0;
+    }, { timeout: 10000 })
+    .toBeGreaterThanOrEqual(9);
+
+  // 3. Simulate Hard Reload / SW bypass while offline: audio must still play
+  // by falling back to Cache Storage via a memoized blob: URL.
+  const cdp = await context.newCDPSession(page);
+  await cdp.send('Network.setBypassServiceWorker', { bypass: true });
+  await page.locator('.button-2').click();
+  await expect(page.locator('.button-2')).toHaveClass(/playing/, { timeout: 20000 });
+  const max2 = Number(await page.getAttribute('.playlist-seek-range', 'max'));
+  expect(Number.isFinite(max2)).toBe(true);
+  expect(max2).toBeGreaterThan(0);
+  await cdp.send('Network.setBypassServiceWorker', { bypass: false });
 });
 
 test('plays a cached recording after the service worker activates offline', async ({ page, context }) => {
@@ -64,9 +140,18 @@ test('plays a cached recording after the service worker activates offline', asyn
   // Playback runs entirely from the precached recording: the browser reports a
   // real playing event and a finite duration with the network switched off.
   await page.locator('.playlist-row-1').click();
-  await expect(page.locator('.status')).toHaveText('播放教育步驟 1...', { timeout: 20000 });
+  await expect(page.locator('.button-1')).toHaveClass(/playing/, { timeout: 20000 });
   const max = Number(await page.getAttribute('.playlist-seek-range', 'max'));
   expect(Number.isFinite(max)).toBe(true);
   expect(max).toBeGreaterThan(0);
-  await expect(page.locator('.playlist-seek .playlist-time').nth(1)).not.toHaveText('0:00');
+  await expect(page.locator('.playlist-seek-range')).toHaveAttribute('aria-valuetext', /\/ [1-9]|\d+:[0-5]\d$/);
+
+  // Also verify offline audio playback on /emergency/ (trailing slash): route-safe
+  // /resources/... URLs must hit the precache rather than resolving to /emergency/resources/.
+  await page.goto('/emergency/');
+  await expect(page.getByRole('button', { name: /錄影發作過程（可供醫生參考）/ })).toBeVisible();
+  await page.getByRole('button', { name: /守 守候計時/ }).click();
+  await expect
+    .poll(async () => Number(await page.getAttribute('.emergency-pb-slider', 'max')), { timeout: 20000 })
+    .toBeGreaterThan(0);
 });

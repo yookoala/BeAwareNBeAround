@@ -61,7 +61,8 @@ test.describe('localized mobile layouts', () => {
       });
 
       await page.locator('.faq-guide').click();
-      await expect(page.locator('dialog[open]')).toHaveCount(1);
+      await expect(page).toHaveURL(/\/guide\/faq$/);
+      await expect(page.locator('.guide-subview-card')).toBeVisible();
       await expect(page).toHaveScreenshot(language.dialogSnapshot, {
         fullPage: false,
         animations: 'disabled',
@@ -101,7 +102,7 @@ test.describe('playlist card states', () => {
       await media.fire('playing');
       await media.setDuration(42);
       await media.setTime(13);
-      await expect(page.locator('.playlist-seek .playlist-time')).toHaveText(['0:13', '0:42']);
+      await expect(page.locator('.playlist-seek-range')).toHaveAttribute('aria-valuetext', '0:13 / 0:42');
       await expect(page).toHaveScreenshot(`${state.prefix}-playing-375.png`, screenshotOptions);
 
       // Selected: the same track paused, so the selected mark shows without the
