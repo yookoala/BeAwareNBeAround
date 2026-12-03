@@ -1,20 +1,24 @@
 import { useEffect, useState } from 'react';
 import { t } from '@lingui/core/macro';
+import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
+import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { activateLocale, i18n } from './i18n/setup';
 import { getInstallId, getInstallAction, isIOS } from './services/install';
+import { useAutoHideChrome } from './hooks/useAutoHideChrome';
 import { useClickCounter } from './hooks/useClickCounter';
 import { usePlaylistPlayer } from './hooks/usePlaylistPlayer';
 import { AppHeader } from './components/AppHeader';
+import { BottomNav } from './components/BottomNav';
 import { ClickCounter } from './components/ClickCounter';
 import { FirstAidPlaylist } from './components/FirstAidPlaylist';
 import { InfoPanel } from './components/InfoPanel';
+import { resolveRouterBasename } from './utils/routerBase';
 
-export default function App() {
-  const [language, setLanguage] = useState('zh-HK');
+function LandingRoute({ counter, language }) {
   const player = usePlaylistPlayer({ locale: language });
   const [installPrompt, setInstallPrompt] = useState(null);
-  const { count, loading, error, trackClick } = useClickCounter({ endpointUrl: import.meta.env.VITE_VISIT_COUNTER_URL, targetUrl: window.location.href, installId: getInstallId() });
+  const { count, loading, error, trackClick } = counter;
   const labels = {
     slogan: t({ id: 'header.slogan', message: 'C A R E' }),
     subtitle: <Trans id="header.subtitle">Seizure First Aid Guide<br />How to C. A. R. E. during a seizure</Trans>,
@@ -77,11 +81,6 @@ export default function App() {
     return () => window.removeEventListener('beforeinstallprompt', handlePrompt);
   }, []);
 
-  function changeLanguage(nextLanguage) {
-    activateLocale(nextLanguage);
-    setLanguage(nextLanguage);
-  }
-
   // The single counted selection path shared by the upper buttons and the
   // playlist rows: one click event per initiating click, then the shared
   // player starts the requested track (transport controls never count).
@@ -107,11 +106,8 @@ export default function App() {
   const isPlayingButton = (id) => player.phase === 'playing' && player.selectedId === id;
 
   return (
-    <>
-      <AppHeader language={language} onLanguageChange={changeLanguage} />
-
-      <main>
-        <section className="header">
+    <div className="app-container">
+      <section className="header">
           <div className="slogan-chars">{labels.slogan}</div>
           <h1 className="theme-title">{t({ id: 'app.title', message: "Be Aware n' Be Around" })}</h1>
           <div className="subtitle-box">
@@ -241,7 +237,62 @@ export default function App() {
       </InfoPanel>
 
         <footer className="footer-linktree"><a href="https://linktr.ee/EpilepsyFoundationOfHongKong" target="_blank" rel="noopener noreferrer" className="linktree-btn">{t({ id: 'footer.linkLabel', message: '🔗 Learn more about Epilepsy Foundation HK' })}</a></footer>
-      </main>
-    </>
+    </div>
+  );
+}
+
+export function AppRoutes() {
+  useLingui();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  const isEmergency = normalizedPath === '/emergency';
+  const isSubView = normalizedPath.startsWith('/resource/')
+    || normalizedPath.startsWith('/guide/');
+  const chromeHidden = useAutoHideChrome();
+  const [targetUrl] = useState(() => window.location.href);
+  const [language, setLanguage] = useState(() => i18n.locale);
+  const counter = useClickCounter({
+    endpointUrl: import.meta.env.VITE_VISIT_COUNTER_URL,
+    targetUrl,
+    installId: getInstallId(),
+  });
+
+  function changeLanguage(nextLanguage) {
+    activateLocale(nextLanguage);
+    setLanguage(nextLanguage);
+  }
+
+  function navigateHome() {
+    navigate('/');
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  return (
+    <main>
+      {!isSubView && (
+        <AppHeader
+          language={language}
+          onLanguageChange={changeLanguage}
+          onNavigateHome={navigateHome}
+          hidden={!isEmergency && chromeHidden}
+          emergencyMode={isEmergency}
+        />
+      )}
+      <Routes>
+        <Route path="/" element={<LandingRoute counter={counter} language={language} />} />
+      </Routes>
+      {!isEmergency && <BottomNav hidden={chromeHidden} />}
+    </main>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter basename={resolveRouterBasename()}>
+      <AppRoutes />
+    </BrowserRouter>
   );
 }

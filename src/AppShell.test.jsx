@@ -1,0 +1,155 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { expect, test, vi } from 'vitest';
+import { I18nProvider } from '@lingui/react';
+import { MemoryRouter, useNavigate } from 'react-router-dom';
+import { AppRoutes } from './App';
+import { resolveRouterBasename } from './utils/routerBase';
+import { activateLocale, i18n } from './i18n/setup';
+
+function stubCounter(initialTotal = 12544) {
+  let total = initialTotal;
+  const requests = [];
+  const stub = vi.fn(async (input, init = {}) => {
+    const url = String(input);
+    const method = (init.method || 'GET').toUpperCase();
+    const body = init.body ? JSON.parse(init.body) : null;
+    requests.push({ url, method, body });
+    if (method === 'POST' && body && body.action === 'click') {
+      total += 1;
+    }
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({ status: 'success', metrics: { total_views: total, unique_views: total } }),
+    };
+  });
+  vi.stubGlobal('fetch', stub);
+  return { requests };
+}
+
+function NavHarness() {
+  const navigate = useNavigate();
+  return (
+    <div>
+      <button onClick={() => navigate('/other')}>go-other</button>
+      <button onClick={() => navigate('/')}>go-home</button>
+    </div>
+  );
+}
+
+function renderShell(initialEntries = ['/'], { harness = false } = {}) {
+  const counter = stubCounter();
+  activateLocale('zh-HK');
+  return {
+    counter,
+    ...render(
+      <I18nProvider i18n={i18n}>
+        <MemoryRouter initialEntries={initialEntries}>
+          {harness && <NavHarness />}
+          <AppRoutes />
+        </MemoryRouter>
+      </I18nProvider>,
+    ),
+  };
+}
+
+const visitPosts = (requests) =>
+  requests.filter((request) => request.method === 'POST' && request.body && request.body.log && !request.body.action);
+
+test('renders the first-aid page at the / route', async () => {
+  renderShell(['/']);
+
+  expect(await screen.findByRole('heading', { name: "Be Aware n' Be Around" })).toBeInTheDocument();
+});
+
+test('logs exactly one visit POST per app load across route changes', async () => {
+  const { counter } = renderShell(['/'], { harness: true });
+
+  expect(await screen.findByRole('heading', { name: "Be Aware n' Be Around" })).toBeInTheDocument();
+  expect(visitPosts(counter.requests)).toHaveLength(1);
+
+  fireEvent.click(screen.getByRole('button', { name: 'go-other' }));
+  expect(screen.queryByRole('heading', { name: "Be Aware n' Be Around" })).not.toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole('button', { name: 'go-home' }));
+  expect(await screen.findByRole('heading', { name: "Be Aware n' Be Around" })).toBeInTheDocument();
+
+  expect(visitPosts(counter.requests)).toHaveLength(1);
+});
+
+test('renders the 3-tab bottom nav without a Diary tab and marks the active tab', async () => {
+  renderShell(['/']);
+
+  const firstAidTab = await screen.findByRole('link', { name: '指南' });
+  const resourceTab = screen.getByRole('link', { name: '資源' });
+  const emergencyTab = screen.getByRole('link', { name: '緊急' });
+  expect(screen.queryByRole('link', { name: '日記' })).not.toBeInTheDocument();
+  expect(firstAidTab).toHaveAttribute('aria-current', 'page');
+  expect(resourceTab).not.toHaveAttribute('aria-current');
+  expect(emergencyTab).not.toHaveAttribute('aria-current');
+  expect(resourceTab).toHaveAttribute('href', '/resource');
+  expect(emergencyTab).toHaveAttribute('href', '/emergency');
+  expect(firstAidTab.querySelector('svg')).toBeInTheDocument();
+  expect(resourceTab.querySelector('svg')).toBeInTheDocument();
+  expect(emergencyTab.querySelector('svg')).toBeInTheDocument();
+});
+
+test('localizes the 3 bottom tab labels when the app language changes', async () => {
+  renderShell(['/']);
+
+  fireEvent.click(screen.getByRole('button', { name: '語言' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: '简体' }));
+  expect(screen.getByRole('link', { name: '指南' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: '资源' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: '紧急' })).toBeInTheDocument();
+  expect(screen.queryByRole('link', { name: '日记' })).not.toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole('button', { name: '语言' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: 'EN' }));
+  expect(screen.getByRole('link', { name: 'First Aid' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Resource' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Emergency' })).toBeInTheDocument();
+  expect(screen.queryByRole('link', { name: 'Diary' })).not.toBeInTheDocument();
+});
+
+test('auto-hides the header and bottom nav on downward scroll, closes any open language menu, and reveals them after scrolling up at least 5vh', async () => {
+  Object.defineProperty(window, 'innerHeight', { value: 800, configurable: true, writable: true });
+  Object.defineProperty(window, 'scrollY', { value: 0, configurable: true, writable: true });
+  renderShell(['/']);
+
+  const header = await screen.findByRole('banner');
+  const bottomNav = screen.getByRole('navigation');
+  expect(header).not.toHaveClass('is-hidden');
+  expect(bottomNav).not.toHaveClass('is-hidden');
+
+  fireEvent.click(screen.getByRole('button', { name: '語言' }));
+  expect(screen.getByRole('menuitem', { name: 'EN' })).toBeInTheDocument();
+
+  window.scrollY = 150;
+  fireEvent.scroll(window);
+
+  expect(header).toHaveClass('is-hidden');
+  expect(bottomNav).toHaveClass('is-hidden');
+  expect(screen.queryByRole('menuitem')).not.toBeInTheDocument();
+
+  window.scrollY = 130;
+  fireEvent.scroll(window);
+  expect(header).toHaveClass('is-hidden');
+  expect(bottomNav).toHaveClass('is-hidden');
+
+  window.scrollY = 110;
+  fireEvent.scroll(window);
+  expect(header).not.toHaveClass('is-hidden');
+  expect(bottomNav).not.toHaveClass('is-hidden');
+  expect(screen.queryByRole('menuitem')).not.toBeInTheDocument();
+});
+
+test('resolveRouterBasename defaults to "/" and normalizes subfolder base paths', () => {
+  expect(resolveRouterBasename(undefined)).toBe('/');
+  expect(resolveRouterBasename('')).toBe('/');
+  expect(resolveRouterBasename('/')).toBe('/');
+  expect(resolveRouterBasename('./')).toBe('/');
+  expect(resolveRouterBasename('/BeAwareNBeAround/')).toBe('/BeAwareNBeAround');
+  expect(resolveRouterBasename('BeAwareNBeAround/')).toBe('/BeAwareNBeAround');
+  expect(resolveRouterBasename('/BeAwareNBeAround')).toBe('/BeAwareNBeAround');
+});

@@ -68,14 +68,14 @@ const playlistRowEl = (index) => document.querySelector(`.playlist-row-${index +
 const rowBadge = (index) => playlistRowEl(index).querySelector('.playlist-playing-badge');
 const clickPosts = (counter) => counter.requests.filter((request) => request.method === 'POST' && request.body && request.body.action === 'click');
 
-test('renders the AppHeader outside main and renders localized 4-button subtitles while keeping guide tiles single-character', () => {
+test('renders the AppHeader outside the page container and renders localized 4-button subtitles while keeping guide tiles single-character', () => {
   renderApp();
 
   const header = document.querySelector('.app-header');
-  const main = document.querySelector('main');
+  const container = document.querySelector('.app-container');
   expect(header).not.toBeNull();
-  expect(main).not.toBeNull();
-  expect(main.contains(header)).toBe(false);
+  expect(container).not.toBeNull();
+  expect(container.contains(header)).toBe(false);
 
   const readButtons = () => Array.from(document.querySelectorAll('.grid .btn-toy')).map((btn) => ({
     char: btn.querySelector('.btn-toy-char')?.textContent,
@@ -444,7 +444,7 @@ test('an upper button click selects its recording, sends exactly one counter eve
   fireEvent.click(upperButton('守'));
 
   // The request is loading: no playing highlight or success announcement yet.
-  expect(audio().src).toBe('./resources/track1-zh-HK.mp3');
+  expect(audio().src).toBe('/resources/track1-zh-HK.mp3');
   expect(upperButton('守')).not.toHaveClass('playing');
   expect(rowBadge(0)).toBeNull();
   expect(screen.queryByText('播放教育步驟 1...')).not.toBeInTheDocument();
@@ -465,7 +465,7 @@ test('a playlist row click selects its recording, sends exactly one counter even
 
   fireEvent.click(playlistRow(2));
 
-  expect(audio().src).toBe('./resources/track3-zh-HK.mp3');
+  expect(audio().src).toBe('/resources/track3-zh-HK.mp3');
   expect(upperButton('相')).not.toHaveClass('playing');
 
   emit(audio(), 'playing');
@@ -491,7 +491,7 @@ test('selecting a second track pauses the first, keeps a single player, and move
 
   expect(firstAudio.pause).toHaveBeenCalledTimes(pauseCallsBefore + 1);
   expect(window.MockAudioInstances).toHaveLength(1);
-  expect(firstAudio.src).toBe('./resources/track2-zh-HK.mp3');
+  expect(firstAudio.src).toBe('/resources/track2-zh-HK.mp3');
   expect(upperButton('守')).not.toHaveClass('playing');
   expect(rowBadge(0)).toBeNull();
   expect(upperButton('望')).not.toHaveClass('playing');
@@ -596,7 +596,7 @@ test('repeat all advances from an upper-button selection and repeat one restarts
 
   emit(audio(), 'ended');
 
-  expect(audio().src).toBe('./resources/track1-zh-HK.mp3');
+  expect(audio().src).toBe('/resources/track1-zh-HK.mp3');
   expect(upperButton('助')).not.toHaveClass('playing');
   emit(audio(), 'playing');
   expect(upperButton('守')).toHaveClass('playing');
@@ -610,7 +610,7 @@ test('repeat all advances from an upper-button selection and repeat one restarts
 
   emit(audio(), 'ended');
 
-  expect(audio().src).toBe('./resources/track2-zh-HK.mp3');
+  expect(audio().src).toBe('/resources/track2-zh-HK.mp3');
   expect(playlistRow(1)).toHaveAttribute('aria-pressed', 'true');
   emit(audio(), 'playing');
   expect(upperButton('望')).toHaveClass('playing');
@@ -638,7 +638,7 @@ test('switching language stops playback, keeps the selection, and the next play 
 
   fireEvent.click(screen.getByRole('button', { name: 'Play' }));
 
-  expect(audio().src).toBe('./resources/track2-en.mp3');
+  expect(audio().src).toBe('/resources/track2-en.mp3');
 });
 
 test('StrictMode does not duplicate click requests or media elements', async () => {
@@ -659,12 +659,12 @@ test('transport controls, settings, seeking, and Play from initial idle send no 
   // Play with no selection starts track 1 without a click event.
   fireEvent.click(screen.getByRole('button', { name: '播放' }));
   emit(audio(), 'playing');
-  expect(audio().src).toBe('./resources/track1-zh-HK.mp3');
+  expect(audio().src).toBe('/resources/track1-zh-HK.mp3');
 
   fireEvent.click(screen.getByRole('button', { name: '暫停' }));
   fireEvent.click(screen.getByRole('button', { name: '播放' }));
   emit(audio(), 'playing');
-  expect(audio().src).toBe('./resources/track1-zh-HK.mp3');
+  expect(audio().src).toBe('/resources/track1-zh-HK.mp3');
 
   act(() => { audio().duration = 30; audio().emit('durationchange'); });
   fireEvent.change(screen.getByRole('slider', { name: '播放位置' }), { target: { value: '5' } });
@@ -687,7 +687,7 @@ test('renders the English education status with its action identifier', () => {
 
   emit(audio(), 'playing');
 
-  expect(audio().src).toBe('./resources/track1-en.mp3');
+  expect(audio().src).toBe('/resources/track1-en.mp3');
   expect(screen.getByText('Playing education step 1...')).toBeInTheDocument();
   expect(upperButton('C')).toHaveClass('playing');
 });

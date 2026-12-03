@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { act, renderHook } from '@testing-library/react';
 import { expect, test, vi } from 'vitest';
+import { resetCachedAudioBlobUrls } from '../services/audio';
 import { usePlaylistPlayer } from './usePlaylistPlayer';
 
 function renderPlayer(locale = 'zh-HK', options = {}) {
@@ -110,7 +111,7 @@ test('the analysis twin mirrors the recording, rate, and pause of the audible el
   const audible = selectAndPlay(result, 1);
   const twin = analysisAudio();
   expect(twin).toBeTruthy();
-  expect(twin.src).toBe('./resources/track1-zh-HK.mp3');
+  expect(twin.src).toBe('/resources/track1-zh-HK.mp3');
   expect(twin.playbackRate).toBe(1);
 
   act(() => { result.current.setPlaybackRate(2); });
@@ -118,7 +119,7 @@ test('the analysis twin mirrors the recording, rate, and pause of the audible el
   expect(twin.playbackRate).toBe(2);
 
   act(() => { result.current.next(); });
-  expect(twin.src).toBe('./resources/track2-zh-HK.mp3');
+  expect(twin.src).toBe('/resources/track2-zh-HK.mp3');
 
   act(() => { audible.paused = true; audible.emit('pause'); });
   expect(twin.paused).toBe(true);
@@ -142,7 +143,7 @@ test('first play with no selection starts track 1', () => {
 
   expect(result.current.selectedId).toBe(1);
   expect(result.current.phase).toBe('loading');
-  expect(latestAudio().src).toBe('./resources/track1-zh-HK.mp3');
+  expect(latestAudio().src).toBe('/resources/track1-zh-HK.mp3');
 });
 
 test('selecting a track pauses the old playback and restarts from zero', () => {
@@ -158,7 +159,7 @@ test('selecting a track pauses the old playback and restarts from zero', () => {
   expect(result.current.selectedId).toBe(2);
   expect(result.current.currentTime).toBe(0);
   expect(audio.currentTime).toBe(0);
-  expect(audio.src).toBe('./resources/track2-zh-HK.mp3');
+  expect(audio.src).toBe('/resources/track2-zh-HK.mp3');
   expect(result.current.phase).toBe('loading');
 });
 
@@ -201,7 +202,7 @@ test('pause and resume preserve the playback position without reloading the sour
   expect(result.current.phase).toBe('loading');
   expect(result.current.currentTime).toBe(7);
   expect(audio.currentTime).toBe(7);
-  expect(audio.src).toBe('./resources/track1-zh-HK.mp3');
+  expect(audio.src).toBe('/resources/track1-zh-HK.mp3');
 
   act(() => { audio.emit('playing'); });
   expect(result.current.phase).toBe('playing');
@@ -254,6 +255,43 @@ test('repeat one restarts the same track', () => {
   expect(result.current.phase).toBe('loading');
   expect(result.current.currentTime).toBe(0);
   expect(audio.play).toHaveBeenCalledTimes(playCallsBefore + 1);
+});
+
+test('falls back once to Cache Storage blob URL on error (mirroring to analysis twin) when SW is bypassed, then errors if fallback also fails', async () => {
+  stubAudioContext();
+  vi.stubGlobal('requestAnimationFrame', vi.fn(() => 1));
+  vi.stubGlobal('cancelAnimationFrame', vi.fn());
+  const fakeBlob = new Blob(['mp3'], { type: 'audio/mpeg' });
+  const match = vi.fn(async () => ({ ok: true, blob: async () => fakeBlob }));
+  vi.stubGlobal('caches', { match });
+  const createObjectURLSpy = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:http://localhost/cached-track1');
+  const revokeSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+
+  try {
+    const { result } = renderPlayer();
+    act(() => { result.current.selectTrack(1); });
+    const audio = latestAudio();
+    expect(audio.src).toBe('/resources/track1-zh-HK.mp3');
+
+    audio.error = { code: 4 };
+    await act(async () => { audio.emit('error'); });
+
+    expect(audio.src).toBe('blob:http://localhost/cached-track1');
+    expect(result.current.phase).toBe('loading');
+
+    act(() => { audio.emit('playing'); });
+    expect(result.current.phase).toBe('playing');
+    expect(analysisAudio()?.src).toBe('blob:http://localhost/cached-track1');
+
+    // A second error on the blob URL must NOT retry infinitely; it enters error phase.
+    await act(async () => { audio.emit('error'); });
+    expect(result.current.phase).toBe('error');
+  } finally {
+    resetCachedAudioBlobUrls();
+    createObjectURLSpy.mockRestore();
+    revokeSpy.mockRestore();
+    vi.unstubAllGlobals();
+  }
 });
 
 test('play all once selected while playing advances 2→3→4 and stops without wrapping', () => {
@@ -333,7 +371,7 @@ test('next while playing continues playing the neighboring track from zero', () 
   expect(result.current.selectedId).toBe(3);
   expect(result.current.phase).toBe('loading');
   expect(result.current.currentTime).toBe(0);
-  expect(audio.src).toBe('./resources/track3-zh-HK.mp3');
+  expect(audio.src).toBe('/resources/track3-zh-HK.mp3');
 
   act(() => { audio.emit('playing'); });
   expect(result.current.phase).toBe('playing');
@@ -349,7 +387,7 @@ test('previous while playing continues playing the neighboring track from zero',
   expect(result.current.selectedId).toBe(2);
   expect(result.current.phase).toBe('loading');
   expect(result.current.currentTime).toBe(0);
-  expect(audio.src).toBe('./resources/track2-zh-HK.mp3');
+  expect(audio.src).toBe('/resources/track2-zh-HK.mp3');
 
   act(() => { audio.emit('playing'); });
   expect(result.current.phase).toBe('playing');
@@ -367,7 +405,7 @@ test('next while paused leaves the neighboring track paused', () => {
   expect(result.current.phase).toBe('paused');
   expect(result.current.currentTime).toBe(0);
   expect(audio.play).toHaveBeenCalledTimes(playCallsBefore);
-  expect(audio.src).toBe('./resources/track3-zh-HK.mp3');
+  expect(audio.src).toBe('/resources/track3-zh-HK.mp3');
 });
 
 test('previous while paused moves to the neighboring track paused', () => {
@@ -573,7 +611,7 @@ test('source events survive the browser reflecting src as an absolute URL', () =
   const audio = latestAudio();
   // Real HTMLMediaElement.src getters return the resolved absolute URL;
   // emulate that so the relative-vs-absolute comparison is locked in.
-  audio.src = new URL('./resources/track1-zh-HK.mp3', document.baseURI).href;
+  audio.src = new URL('/resources/track1-zh-HK.mp3', document.baseURI).href;
 
   act(() => { audio.emit('playing'); });
   expect(result.current.phase).toBe('playing');
@@ -612,7 +650,7 @@ test('play after a locale change loads the new locale recording from zero', () =
 
   expect(result.current.phase).toBe('loading');
   expect(result.current.currentTime).toBe(0);
-  expect(latestAudio().src).toBe('./resources/track2-en.mp3');
+  expect(latestAudio().src).toBe('/resources/track2-en.mp3');
 });
 
 test('a stale pending play resolved after a locale change cannot resurrect playback', async () => {
@@ -646,7 +684,7 @@ test('a stale pending play rejected after a locale change cannot resurrect playb
   expect(result.current.selectedId).toBe(1);
   expect(result.current.currentTime).toBe(0);
   expect(audio.play).toHaveBeenCalledTimes(playCallsBefore);
-  expect(audio.src).toBe('./resources/track1-zh-HK.mp3');
+  expect(audio.src).toBe('/resources/track1-zh-HK.mp3');
 });
 
 test('unmount pauses playback and detaches the media listeners', () => {
@@ -760,4 +798,41 @@ test('play after the track ended restarts it from zero', () => {
   expect(result.current.phase).toBe('loading');
   expect(result.current.currentTime).toBe(0);
   expect(audio.play).toHaveBeenCalledTimes(playCallsBefore + 1);
+});
+
+test('falls back once to Cache Storage blob URL on error (mirroring to analysis twin) when SW is bypassed, then errors if fallback also fails', async () => {
+  stubAudioContext();
+  vi.stubGlobal('requestAnimationFrame', vi.fn(() => 1));
+  vi.stubGlobal('cancelAnimationFrame', vi.fn());
+  const fakeBlob = new Blob(['mp3'], { type: 'audio/mpeg' });
+  const match = vi.fn(async () => ({ ok: true, blob: async () => fakeBlob }));
+  vi.stubGlobal('caches', { match });
+  const createObjectURLSpy = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:http://localhost/cached-track1');
+  const revokeSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+
+  try {
+    const { result } = renderPlayer();
+    act(() => { result.current.selectTrack(1); });
+    const audio = latestAudio();
+    expect(audio.src).toBe('/resources/track1-zh-HK.mp3');
+
+    audio.error = { code: 4 };
+    await act(async () => { audio.emit('error'); });
+
+    expect(audio.src).toBe('blob:http://localhost/cached-track1');
+    expect(result.current.phase).toBe('loading');
+
+    act(() => { audio.emit('playing'); });
+    expect(result.current.phase).toBe('playing');
+    expect(analysisAudio()?.src).toBe('blob:http://localhost/cached-track1');
+
+    // A second error on the blob URL must NOT retry infinitely; it enters error phase.
+    await act(async () => { audio.emit('error'); });
+    expect(result.current.phase).toBe('error');
+  } finally {
+    resetCachedAudioBlobUrls();
+    createObjectURLSpy.mockRestore();
+    revokeSpy.mockRestore();
+    vi.unstubAllGlobals();
+  }
 });

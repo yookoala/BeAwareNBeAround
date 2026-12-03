@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { lingui } from '@lingui/vite-plugin';
@@ -5,35 +7,110 @@ import babel from '@rolldown/plugin-babel';
 import { VitePWA } from 'vite-plugin-pwa';
 import { fileURLToPath, URL } from 'node:url';
 
+const STATIC_ROUTES = [
+  'guide/setup',
+  'guide/what-is',
+  'guide/faq',
+  'resource',
+  'resource/social',
+  'resource/courses',
+  'resource/privacy',
+  'resource/terms',
+  'emergency',
+];
+
+function staticRouteHtmlPlugin() {
+  let outDir = 'dist';
+  return {
+    name: 'static-route-html',
+    configResolved(config) {
+      outDir = path.resolve(config.root, config.build.outDir);
+    },
+    closeBundle() {
+      const indexHtmlPath = path.join(outDir, 'index.html');
+      if (!fs.existsSync(indexHtmlPath)) return;
+      const html = fs.readFileSync(indexHtmlPath, 'utf8');
+      fs.writeFileSync(path.join(outDir, '404.html'), html);
+      for (const route of STATIC_ROUTES) {
+        const routeDir = path.join(outDir, route);
+        fs.mkdirSync(routeDir, { recursive: true });
+        fs.writeFileSync(path.join(routeDir, 'index.html'), html);
+      }
+    },
+  };
+}
+
+function normalizeBasePath(rawBase = process.env.VITE_BASE_PATH) {
+  const trimmed = rawBase ? String(rawBase).trim() : '';
+  if (!trimmed || trimmed === '/') {
+    return '/';
+  }
+  if (trimmed === './' || trimmed === '.') {
+    return './';
+  }
+  const withLeading = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+}
+
 export default defineConfig({
-  base: './',
+  base: normalizeBasePath(),
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
   plugins: [
-    lingui(),
     react(),
+    lingui(),
     babel({ plugins: ['@lingui/babel-plugin-lingui-macro'] }),
     VitePWA({
       registerType: 'autoUpdate',
-      // Default globPatterns omit audio: precache the action recordings
-      // (placeholder until the real recordings arrive) so Education Mode
-      // keeps working offline.
-      includeAssets: ['resources/*.mp3'],
+      injectRegister: false,
+      includeManifestIcons: false,
+      workbox: {
+        // Precache all app shell bundles, icons (including 3 MB icon-512.png),
+        // and audio recordings so every route and voice guide works offline.
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff2,mp3,m4a,ogg,wav}'],
+        globIgnores: ['sw-range-requests.js'],
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+        cleanupOutdatedCaches: true,
+        clientsClaim: true,
+        skipWaiting: true,
+        // Handle Range requests for precached audio before PrecacheRoute runs.
+        importScripts: ['sw-range-requests.js'],
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.origin === self.location.origin && /\/resources\/.+\.(?:mp3|m4a|ogg|wav)$/i.test(url.pathname),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'audio-media-cache',
+              rangeRequests: true,
+              cacheableResponse: { statuses: [0, 200, 206] },
+            },
+          },
+          {
+            urlPattern: /^https:\/\/epilepsy\.org\.hk\/wp-content\/uploads\/.*\.(?:png|jpg|jpeg|webp|svg)$/i,
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'efhk-external-media',
+              expiration: { maxEntries: 16, maxAgeSeconds: 30 * 24 * 60 * 60 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
+      },
       manifest: {
         name: "香港腦癇基金會 - 守望相助 (EFHK Be Aware n' Be Around)",
         short_name: 'EFHK 守望相助',
-        description: '處理急性腦癇發作的口訣 / Acute Seizure Management Slogan',
-        display: 'standalone',
-        background_color: '#fff9f5',
+        description: '急性腦癇發作急救指南 (Seizure First Aid Guide)',
         theme_color: '#f57c00',
-        orientation: 'portrait',
+        background_color: '#fff9f5',
+        display: 'standalone',
         icons: [
-          { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+          { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
         ],
       },
     }),
+    staticRouteHtmlPlugin(),
   ],
   define: {
     'import.meta.env.VITE_VISIT_COUNTER_URL': JSON.stringify(
@@ -42,7 +119,7 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
-    setupFiles: './src/testSetup.js',
-    include: ['src/**/*.test.{js,jsx}'],
+    setupFiles: ['./src/testSetup.js'],
+    include: ['src/**/*.test.{js,jsx}', 'scripts/**/*.test.{js,jsx}'],
   },
 });
