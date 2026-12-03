@@ -12,3 +12,6 @@ test-results/
 
 # Ignore dotenv files
 .env*
+
+# development files
+.opencode
