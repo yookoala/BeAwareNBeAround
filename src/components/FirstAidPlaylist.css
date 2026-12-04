@@ -404,13 +404,6 @@
   color: #ffffff;
 }
 
-.playlist-device-volume {
-  margin: 0;
-  padding: 0 var(--playlist-content-inset) 10px;
-  font-size: 12.5px;
-  color: #666;
-}
-
 .playlist-error-overlay {
   position: absolute;
   inset: 0;

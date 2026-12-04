@@ -316,12 +316,6 @@ export function FirstAidPlaylist({ tracks, player, onSelectTrack, volumeSupporte
         </div>
       </div>
 
-      {!volumeSupported && (
-        <p className="playlist-device-volume" inert={errorVisible}>
-          {t({ id: 'playlist.deviceVolume', message: "Use your device's volume buttons to adjust the volume." })}
-        </p>
-      )}
-
       {/* The page-level status remains the sole live announcement path. */}
       {errorVisible && (
         <div className="playlist-error-overlay">

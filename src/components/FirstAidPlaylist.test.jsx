@@ -348,18 +348,20 @@ test('an error makes player controls inert, moves focus to close, and restores c
   expect(onSelectTrack).toHaveBeenCalledWith(2);
 });
 
-test('unsupported device volume falls back to guidance instead of pretending to adjust', () => {
+test('unsupported device volume hides in-app volume controls without rendering a guidance notice', () => {
   const originalUserAgent = window.navigator.userAgent;
   Object.defineProperty(window.navigator, 'userAgent', {
     value: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
     configurable: true,
   });
   try {
-    const { player } = renderPlaylist();
+    const { container, player } = renderPlaylist();
 
+    expect(screen.queryByRole('button', { name: 'Volume' })).not.toBeInTheDocument();
     expect(screen.queryByRole('slider', { name: 'Volume' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Mute' })).not.toBeInTheDocument();
-    expect(screen.getByText("Use your device's volume buttons to adjust the volume.")).toBeInTheDocument();
+    expect(container.querySelector('.playlist-device-volume')).toBeNull();
+    expect(screen.queryByText("Use your device's volume buttons to adjust the volume.")).not.toBeInTheDocument();
     expect(player.setVolume).not.toHaveBeenCalled();
     expect(player.setMuted).not.toHaveBeenCalled();
   } finally {
@@ -367,12 +369,14 @@ test('unsupported device volume falls back to guidance instead of pretending to 
   }
 });
 
-test('an explicit volumeSupported=false forces the fallback without any platform sniffing', () => {
-  const { player } = renderPlaylist({ volumeSupported: false });
+test('an explicit volumeSupported=false hides volume controls without platform sniffing or guidance text', () => {
+  const { container, player } = renderPlaylist({ volumeSupported: false });
 
+  expect(screen.queryByRole('button', { name: 'Volume' })).not.toBeInTheDocument();
   expect(screen.queryByRole('slider', { name: 'Volume' })).not.toBeInTheDocument();
   expect(screen.queryByRole('button', { name: 'Mute' })).not.toBeInTheDocument();
-  expect(screen.getByText("Use your device's volume buttons to adjust the volume.")).toBeInTheDocument();
+  expect(container.querySelector('.playlist-device-volume')).toBeNull();
+  expect(screen.queryByText("Use your device's volume buttons to adjust the volume.")).not.toBeInTheDocument();
   expect(player.setVolume).not.toHaveBeenCalled();
   expect(player.setMuted).not.toHaveBeenCalled();
 });
@@ -384,10 +388,10 @@ test('an explicit volumeSupported=true overrides the restricted-platform heurist
     configurable: true,
   });
   try {
-    const { player } = renderPlaylist({ volumeSupported: true });
+    const { container, player } = renderPlaylist({ volumeSupported: true });
 
     expect(screen.getByRole('button', { name: 'Volume' })).toBeInTheDocument();
-    expect(screen.queryByText("Use your device's volume buttons to adjust the volume.")).not.toBeInTheDocument();
+    expect(container.querySelector('.playlist-device-volume')).toBeNull();
     expect(player.setVolume).not.toHaveBeenCalled();
     expect(player.setMuted).not.toHaveBeenCalled();
   } finally {

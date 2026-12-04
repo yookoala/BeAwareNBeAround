@@ -14,26 +14,6 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:73
-#~ msgid "status.educationDefault"
-#~ msgstr "Click buttons for instructions."
-
-#. js-lingui-explicit-id
-#: src/App.jsx:68
-#~ msgid "status.paused"
-#~ msgstr "Education playback paused."
-
-#. js-lingui-explicit-id
-#: src/App.jsx:70
-#~ msgid "status.ended"
-#~ msgstr "Education step finished."
-
-#. js-lingui-explicit-id
-#: src/App.jsx:66
-#~ msgid "status.playingEducation"
-#~ msgstr "Playing education step {id}..."
-
-#. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:82
 msgid "whatIs.aroundHeading"
 msgstr "\"Be Around\" – The Power of Presence"
@@ -496,7 +476,7 @@ msgid "resource.versionDialog.close"
 msgstr "Close"
 
 #. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:332
+#: src/components/FirstAidPlaylist.jsx:326
 #: src/components/InfoPanel.jsx:38
 msgid "dialog.close"
 msgstr "Close"
@@ -1005,11 +985,6 @@ msgstr "Unless otherwise stated, the EFHK name, logo, first-aid educational copy
 #: src/components/FirstAidPlaylist.jsx:224
 msgid "playlist.unmute"
 msgstr "Unmute"
-
-#. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:321
-msgid "playlist.deviceVolume"
-msgstr "Use your device's volume buttons to adjust the volume."
 
 #. js-lingui-explicit-id
 #: src/components/AppVersionDialog.jsx:141
