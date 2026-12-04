@@ -129,6 +129,7 @@ export function useSeizureTimer() {
     elapsedSeconds,
     isRunning,
     isOver5Min: elapsedSeconds >= ALERT_THRESHOLD_SECONDS,
+    getElapsedSeconds: computeElapsedSeconds,
     start,
     pause,
     toggle,

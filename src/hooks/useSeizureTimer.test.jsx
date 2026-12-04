@@ -14,6 +14,14 @@ function TimerProbe() {
       <button type="button" onClick={timer.toggle}>toggle</button>
       <button type="button" onClick={timer.reset}>reset</button>
       <button type="button" onClick={timer.startIfIdle}>startIfIdle</button>
+      <button
+        type="button"
+        onClick={(e) => {
+          e.currentTarget.dataset.read = String(timer.getElapsedSeconds());
+        }}
+      >
+        readElapsed
+      </button>
     </div>
   );
 }
@@ -112,4 +120,16 @@ test('acquires Screen Wake Lock while running and releases on pause, reset, and 
 
   unmount();
   expect(release).toHaveBeenCalledTimes(2);
+});
+
+test('getElapsedSeconds reads live elapsed seconds synchronously between tick intervals', () => {
+  render(<TimerProbe />);
+
+  fireEvent.click(screen.getByText('start'));
+  // Advance system clock without waiting for the 500ms interval to fire.
+  vi.setSystemTime(new Date('2026-12-02T10:00:04.400Z'));
+
+  const readBtn = screen.getByText('readElapsed');
+  fireEvent.click(readBtn);
+  expect(readBtn.dataset.read).toBe('4');
 });
