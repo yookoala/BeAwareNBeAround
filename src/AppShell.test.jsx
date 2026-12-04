@@ -128,7 +128,13 @@ test('renders the 3-tab bottom nav without a Diary tab and marks the active tab'
   expect(emergencyTab).not.toHaveAttribute('aria-current');
   expect(resourceTab).toHaveAttribute('href', '/resource');
   expect(emergencyTab).toHaveAttribute('href', '/emergency');
-  expect(firstAidTab.querySelector('svg')).toBeInTheDocument();
+  const firstAidIcon = firstAidTab.querySelector('svg');
+  expect(firstAidIcon).toBeInTheDocument();
+  expect(firstAidIcon).toHaveAttribute('stroke-width', '2');
+  expect(firstAidIcon.querySelector('path[d="M12 7v14"]')).toBeInTheDocument();
+  expect(firstAidIcon.querySelector('path[d="M6 8h2"]')).toBeInTheDocument();
+  expect(firstAidIcon.querySelector('path[d="M16 8h2"]')).toBeInTheDocument();
+  expect(firstAidIcon.querySelector('path[d="M12 4v16"]')).toBeNull();
   expect(resourceTab.querySelector('svg')).toBeInTheDocument();
   expect(emergencyTab.querySelector('svg')).toBeInTheDocument();
 });
