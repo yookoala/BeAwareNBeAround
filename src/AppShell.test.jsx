@@ -6,21 +6,53 @@ import { AppRoutes } from './App';
 import { resolveRouterBasename } from './utils/routerBase';
 import { activateLocale, i18n } from './i18n/setup';
 
-function stubCounter(initialTotal = 12544) {
-  let total = initialTotal;
+function canonicalizeCounterUrl(rawUrl) {
+  const parsed = new URL(rawUrl);
+  const entries = [...parsed.searchParams.entries()].sort(
+    ([k1, v1], [k2, v2]) => (k1 < k2 ? -1 : k1 > k2 ? 1 : v1 < v2 ? -1 : v1 > v2 ? 1 : 0),
+  );
+  const query = entries.map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join('&');
+  return `${parsed.origin.toLowerCase()}${parsed.pathname}${query ? `?${query}` : ''}`;
+}
+
+function stubCounter(initialTotal = 12544, { failNextGetCount = 0 } = {}) {
+  const landingKey = canonicalizeCounterUrl(`${window.location.origin}/`);
+  const totalsByUrl = new Map([[landingKey, initialTotal]]);
   const requests = [];
+  let remainingGetFailures = failNextGetCount;
   const stub = vi.fn(async (input, init = {}) => {
     const url = String(input);
     const method = (init.method || 'GET').toUpperCase();
     const body = init.body ? JSON.parse(init.body) : null;
     requests.push({ url, method, body });
+    if (method === 'GET') {
+      if (remainingGetFailures > 0) {
+        remainingGetFailures -= 1;
+        throw new TypeError('Failed to fetch');
+      }
+      const target = new URL(url).searchParams.get('url') ?? '';
+      const key = target ? canonicalizeCounterUrl(target) : '';
+      const total = totalsByUrl.get(key) ?? 0;
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ status: 'success', metrics: { total_views: total, unique_views: total } }),
+      };
+    }
+    const key = body?.url ? canonicalizeCounterUrl(body.url) : '';
     if (method === 'POST' && body && body.action === 'click') {
-      total += 1;
+      const next = (totalsByUrl.get(key) ?? 0) + 1;
+      totalsByUrl.set(key, next);
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ status: 'success', metrics: { total_views: next, unique_views: next } }),
+      };
     }
     return {
       ok: true,
       status: 200,
-      json: async () => ({ status: 'success', metrics: { total_views: total, unique_views: total } }),
+      json: async () => ({ status: 'success' }),
     };
   });
   vi.stubGlobal('fetch', stub);
@@ -37,8 +69,10 @@ function NavHarness() {
   );
 }
 
-function renderShell(initialEntries = ['/'], { harness = false } = {}) {
-  const counter = stubCounter();
+function renderShell(initialEntries = ['/'], { harness = false, failNextGetCount = 0 } = {}) {
+  const initialPath = initialEntries[0] ?? '/';
+  window.history.replaceState(null, '', initialPath);
+  const counter = stubCounter(12544, { failNextGetCount });
   activateLocale('zh-HK');
   return {
     counter,
@@ -193,4 +227,70 @@ test('resolveRouterBasename defaults to "/" and normalizes subfolder base paths'
   expect(resolveRouterBasename('/BeAwareNBeAround/')).toBe('/BeAwareNBeAround');
   expect(resolveRouterBasename('BeAwareNBeAround/')).toBe('/BeAwareNBeAround');
   expect(resolveRouterBasename('/BeAwareNBeAround')).toBe('/BeAwareNBeAround');
+});
+
+test('entering directly on /resource and navigating to First Aid loads the landing click count and records clicks against /', async () => {
+  const { counter } = renderShell(['/resource']);
+  const landingUrl = `${window.location.origin}/`;
+
+  expect(await screen.findByRole('heading', { name: '香港腦癇基金會 資源中心' })).toBeInTheDocument();
+
+  const visits = visitPosts(counter.requests);
+  expect(visits).toHaveLength(1);
+  expect(visits[0].body.url).toBe(landingUrl);
+  expect(visits[0].body.action_target).toBe('/resource');
+
+  fireEvent.click(screen.getByRole('link', { name: '指南' }));
+
+  expect(await screen.findByRole('heading', { name: "Be Aware n' Be Around" })).toBeInTheDocument();
+  expect(await screen.findByText('12,544')).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole('button', { name: '守 守候計時', exact: true }));
+  expect(await screen.findByText('12,545')).toBeInTheDocument();
+
+  const clickPosts = counter.requests.filter((r) => r.method === 'POST' && r.body?.action === 'click');
+  expect(clickPosts).toHaveLength(1);
+  expect(clickPosts[0].body.url).toBe(landingUrl);
+  expect(clickPosts[0].body.action_target).toBe('1');
+  expect(visitPosts(counter.requests)).toHaveLength(1);
+});
+
+test('entering directly with query parameters still queries the canonical landing URL', async () => {
+  const { counter } = renderShell(['/?lang=en']);
+  const landingUrl = `${window.location.origin}/`;
+
+  expect(await screen.findByText('12,544')).toBeInTheDocument();
+
+  const getReq = counter.requests.find((r) => r.method === 'GET');
+  expect(new URL(getReq.url).searchParams.get('url')).toBe(landingUrl);
+
+  const visits = visitPosts(counter.requests);
+  expect(visits).toHaveLength(1);
+  expect(visits[0].body.url).toBe(landingUrl);
+  expect(visits[0].body.action_target).toBe('/');
+});
+
+test('retries a failed initial GET once upon navigating from /resource to First Aid and never loops when still offline', async () => {
+  const { counter } = renderShell(['/resource'], { failNextGetCount: 1 });
+  expect(await screen.findByRole('heading', { name: '香港腦癇基金會 資源中心' })).toBeInTheDocument();
+
+  const getCountBeforeNav = counter.requests.filter((r) => r.method === 'GET').length;
+  expect(getCountBeforeNav).toBe(1);
+
+  fireEvent.click(screen.getByRole('link', { name: '指南' }));
+  expect(await screen.findByText('12,544')).toBeInTheDocument();
+  expect(counter.requests.filter((r) => r.method === 'GET')).toHaveLength(2);
+  expect(visitPosts(counter.requests)).toHaveLength(1);
+});
+
+test('does not loop retries when navigating to First Aid while still offline', async () => {
+  const { counter } = renderShell(['/resource'], { failNextGetCount: 10 });
+  expect(await screen.findByRole('heading', { name: '香港腦癇基金會 資源中心' })).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole('link', { name: '指南' }));
+  expect(await screen.findByText('Unavailable')).toBeInTheDocument();
+
+  // Wait a tick to ensure no extra retry GETs fire.
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  expect(counter.requests.filter((r) => r.method === 'GET')).toHaveLength(2);
 });

@@ -238,3 +238,137 @@ test('StrictMode double-mount issues exactly one visit POST', async () => {
   expect(visitUrl).toBe(ENDPOINT);
   expect(visitOptions).not.toHaveProperty('signal');
 });
+
+test('sends visitTarget as action_target on the mount visit POST while leaving GET and trackClick unaffected', async () => {
+  const { fetchMock, result } = setupHook(
+    async (url, options) => (options.method === 'POST' ? successResponse(101) : successResponse(100)),
+    { visitTarget: '/resource' },
+  );
+
+  await waitFor(() => expect(result.current.count).toBe(100));
+
+  const [, visitOptions] = fetchMock.mock.calls[0];
+  const visitBody = JSON.parse(visitOptions.body);
+  expect(visitBody).toEqual({
+    url: TARGET,
+    log: true,
+    install_id: INSTALL_ID,
+    action_target: '/resource',
+  });
+  expect(visitBody).not.toHaveProperty('action');
+
+  const [getUrl] = fetchMock.mock.calls[1];
+  const getQuery = new URL(getUrl).searchParams;
+  expect(getQuery.get('url')).toBe(TARGET);
+  expect(getQuery.get('action')).toBe('click');
+  expect(getQuery.get('action_target')).toBeNull();
+
+  fetchMock.mockClear();
+  await act(async () => {
+    await result.current.trackClick(3);
+  });
+
+  const [, clickOptions] = fetchMock.mock.calls[0];
+  expect(JSON.parse(clickOptions.body)).toEqual({
+    url: TARGET,
+    log: true,
+    install_id: INSTALL_ID,
+    action: 'click',
+    action_target: '3',
+  });
+});
+
+test('retryIfErrored retries the GET once after failure without re-posting a visit and keeps loading during retry', async () => {
+  let getAttempts = 0;
+  let resolveSecondGet;
+  const fetchMock = vi.fn((url, options) => {
+    if (options.method === 'GET') {
+      getAttempts += 1;
+      if (getAttempts === 1) {
+        return Promise.reject(new TypeError('Failed to fetch'));
+      }
+      return new Promise((resolve) => {
+        resolveSecondGet = resolve;
+      });
+    }
+    return Promise.resolve(successResponse(1));
+  });
+  vi.stubGlobal('fetch', fetchMock);
+
+  const { result } = renderHook(() =>
+    useClickCounter({ endpointUrl: ENDPOINT, targetUrl: TARGET, installId: INSTALL_ID, visitTarget: '/resource' }),
+  );
+
+  await waitFor(() => expect(result.current.error).toBe('Failed to fetch'));
+  expect(result.current.loading).toBe(false);
+
+  act(() => {
+    result.current.retryIfErrored();
+  });
+
+  // While retrying, show loading instead of flashing 0.
+  expect(result.current.loading).toBe(true);
+  expect(result.current.error).toBeNull();
+
+  // Calling retryIfErrored again while in flight does not issue a duplicate GET.
+  act(() => {
+    result.current.retryIfErrored();
+  });
+  expect(getAttempts).toBe(2);
+
+  await act(async () => {
+    resolveSecondGet(successResponse(12544));
+  });
+
+  expect(result.current.loading).toBe(false);
+  expect(result.current.error).toBeNull();
+  expect(result.current.count).toBe(12544);
+
+  const postCalls = fetchMock.mock.calls.filter(([, options]) => options.method === 'POST');
+  expect(postCalls).toHaveLength(1);
+});
+
+test('retryIfErrored is a no-op when the initial GET already succeeded', async () => {
+  const { fetchMock, result } = setupHook(async () => successResponse(12544));
+
+  await waitFor(() => expect(result.current.count).toBe(12544));
+  const callsBefore = fetchMock.mock.calls.length;
+
+  await act(async () => {
+    result.current.retryIfErrored();
+  });
+
+  expect(fetchMock.mock.calls.length).toBe(callsBefore);
+});
+
+test('aborts an in-flight retryIfErrored GET on unmount', async () => {
+  let getAttempts = 0;
+  let retrySignal;
+  const fetchMock = vi.fn((url, options) => {
+    if (options.method === 'GET') {
+      getAttempts += 1;
+      if (getAttempts === 1) {
+        return Promise.reject(new TypeError('offline'));
+      }
+      retrySignal = options.signal;
+      return new Promise(() => {});
+    }
+    return Promise.resolve(successResponse(1));
+  });
+  vi.stubGlobal('fetch', fetchMock);
+
+  const { result, unmount } = renderHook(() =>
+    useClickCounter({ endpointUrl: ENDPOINT, targetUrl: TARGET, installId: INSTALL_ID }),
+  );
+
+  await waitFor(() => expect(result.current.error).toBe('offline'));
+
+  act(() => {
+    result.current.retryIfErrored();
+  });
+  expect(retrySignal).toBeDefined();
+  expect(retrySignal.aborted).toBe(false);
+
+  unmount();
+  expect(retrySignal.aborted).toBe(true);
+});

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { t } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
@@ -18,6 +18,7 @@ import ResourceCoursesPage from './pages/ResourceCoursesPage';
 import ResourceLegalPage from './pages/ResourceLegalPage';
 import EmergencyPage from './pages/EmergencyPage';
 import { resolveRouterBasename } from './utils/routerBase';
+import { resolveLandingUrl, resolveVisitTarget } from './utils/counterUrl';
 
 // App shell (release/v1): owns the shared chrome (header + 3-tab bottom nav),
 // the route table, and cross-route state. The visit counter is hoisted here so
@@ -42,14 +43,30 @@ export function AppRoutes() {
     return () => setPwaReloadGuard(() => false);
   }, [isEmergency]);
 
-  // Captured once at app load so tab switches never change the tracked URL.
-  const [targetUrl] = useState(() => window.location.href);
+  // Canonical installation URL and normalized entry subpath captured once at
+  // app load so direct sub-route or query-string entries still read/write the
+  // landing click counter while recording which subpath was visited.
+  const [targetUrl] = useState(() => resolveLandingUrl());
+  const [visitTarget] = useState(() => resolveVisitTarget(pathname));
   const [language, setLanguage] = useState(() => i18n.locale);
   const counter = useClickCounter({
     endpointUrl: import.meta.env.VITE_VISIT_COUNTER_URL,
     targetUrl,
     installId: getInstallId(),
+    visitTarget,
   });
+
+  // If the initial click-count GET failed (e.g. opened /resource while offline),
+  // retry once when transitioning back onto the landing view.
+  const prevPathRef = useRef(normalizedPath);
+  const { retryIfErrored } = counter;
+  useEffect(() => {
+    const prevPath = prevPathRef.current;
+    prevPathRef.current = normalizedPath;
+    if (prevPath !== '/' && normalizedPath === '/') {
+      retryIfErrored();
+    }
+  }, [normalizedPath, retryIfErrored]);
 
   function changeLanguage(nextLanguage) {
     activateLocale(nextLanguage);

@@ -481,7 +481,7 @@ msgid "action.stayShort"
 msgstr "Calmly"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:111
+#: src/App.jsx:128
 msgid "emergency.quitCancel"
 msgstr "Cancel"
 
@@ -677,7 +677,7 @@ msgid "language.selectorLabel"
 msgstr "Language"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:110
+#: src/App.jsx:127
 msgid "emergency.quitPrompt"
 msgstr "Leaving Emergency Mode will stop the seizure timer and voice guide."
 
@@ -782,12 +782,12 @@ msgid "faq.question4"
 msgstr "Q3: How does the counter work?"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:112
+#: src/App.jsx:129
 msgid "emergency.quitConfirm"
 msgstr "Quit"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:109
+#: src/App.jsx:126
 msgid "emergency.quitTitle"
 msgstr "Quit Emergency Mode?"
 

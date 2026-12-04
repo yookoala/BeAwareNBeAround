@@ -481,7 +481,7 @@ msgid "action.stayShort"
 msgstr "守候計時"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:111
+#: src/App.jsx:128
 msgid "emergency.quitCancel"
 msgstr "取消"
 
@@ -677,7 +677,7 @@ msgid "language.selectorLabel"
 msgstr "語言"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:110
+#: src/App.jsx:127
 msgid "emergency.quitPrompt"
 msgstr "離開緊急模式會停止發作計時器同語音指引。"
 
@@ -782,12 +782,12 @@ msgid "faq.question4"
 msgstr "Q3: 為什麼點擊次數沒有立即更新？"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:112
+#: src/App.jsx:129
 msgid "emergency.quitConfirm"
 msgstr "退出"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:109
+#: src/App.jsx:126
 msgid "emergency.quitTitle"
 msgstr "退出緊急模式？"
 
