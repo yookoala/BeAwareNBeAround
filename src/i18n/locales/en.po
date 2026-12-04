@@ -41,7 +41,7 @@ msgstr "\"Be Around\" – The Power of Presence"
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:50
 msgid "whatIs.campaignBody"
-msgstr "\"Be Aware n' Be Around\" is a public education initiative by the Epilepsy Foundation of Hong Kong. Rather than just memorizing first-aid steps, this campaign aims to replace public fear with knowledge and compassionate action by helping the community understand what is actually happening in the body."
+msgstr "\"Be Aware n' Be Around\" is a public education initiative by epilepsy related organisations of Hong Kong. Rather than just memorizing first-aid steps, this campaign aims to replace public fear with knowledge and compassionate action by helping the community understand what is actually happening in the body."
 
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:53

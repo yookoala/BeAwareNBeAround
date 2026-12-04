@@ -47,7 +47,7 @@ export default function GuideSubViewPage({ variant }) {
         {variant === 'what-is' && (
           <>
             <h2>{t({ id: 'whatIs.campaignHeading', message: 'What is the "Be Aware n\' Be Around" Campaign?' })}</h2>
-            <p>{t({ id: 'whatIs.campaignBody', message: '"Be Aware n\' Be Around" is a public education initiative by the Epilepsy Foundation of Hong Kong. Rather than just memorizing first-aid steps, this campaign aims to replace public fear with knowledge and compassionate action by helping the community understand what is actually happening in the body.' })}</p>
+            <p>{t({ id: 'whatIs.campaignBody', message: '"Be Aware n\' Be Around" is a public education initiative by epilepsy related organisations of Hong Kong. Rather than just memorizing first-aid steps, this campaign aims to replace public fear with knowledge and compassionate action by helping the community understand what is actually happening in the body.' })}</p>
             <h2>{t({ id: 'whatIs.scienceHeading', message: 'The Science Behind the Seizure' })}</h2>
             <p>{t({ id: 'whatIs.scienceBody', message: 'An acute seizure is a temporary, intense "electrical storm" in the brain. This sudden surge of electrical activity briefly overrides the nervous system, causing the person to lose consciousness and their muscles to contract involuntarily. Understanding this makes every first-aid rule completely logical:' })}</p>
             <h2>{t({ id: 'whatIs.awareHeading', message: '"Be Aware" – The Power of Knowledge' })}</h2>

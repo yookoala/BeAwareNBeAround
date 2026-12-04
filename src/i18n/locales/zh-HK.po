@@ -41,7 +41,7 @@ msgstr "「Be Around」—— 陪伴的力量（保護與守候）"
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:50
 msgid "whatIs.campaignBody"
-msgstr "「Be Aware n' Be Around」（守望相助）是由香港腦癇基金會推動的公眾教育計劃。除了讓大家記住急救步驟外，我們更希望透過讓公眾了解患者發作時的真實生理狀況，以科學認知和同理心取代恐懼與誤解，轉化為正確、安全的實際行動。"
+msgstr "「Be Aware n' Be Around」（守望相助）是由關注腦癇的香港組織推動的公眾教育計劃。除了讓大家記住急救步驟外，我們更希望透過讓公眾了解患者發作時的真實生理狀況，以科學認知和同理心取代恐懼與誤解，轉化為正確、安全的實際行動。"
 
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:53

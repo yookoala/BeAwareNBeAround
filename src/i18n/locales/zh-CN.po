@@ -41,7 +41,7 @@ msgstr "“Be Around”—— 陪伴的力量（保护与守候）"
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:50
 msgid "whatIs.campaignBody"
-msgstr "“Be Aware n' Be Around”（守望相助）是由香港脑痫基金会发起的公众教育计划。我们不仅希望大众牢记急救步骤，更希望通过科普癫痫发作时的真实生理过程，以科学知识和同理心化解公众的恐惧与误解，转化为安全、有效的实际帮助。"
+msgstr "“Be Aware n' Be Around”（守望相助）是由关注癫痫的香港组织发起的公众教育计划。我们不仅希望大众牢记急救步骤，更希望通过科普癫痫发作时的真实生理过程，以科学知识和同理心化解公众的恐惧与误解，转化为安全、有效的实际帮助。"
 
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:53
@@ -832,7 +832,7 @@ msgstr "资源"
 #: src/pages/EmergencyPage.jsx:55
 #: src/pages/FirstAidPage.jsx:35
 msgid "action.sideShort"
-msgstr "护头侧卧"
+msgstr "相助侧卧"
 
 #. js-lingui-explicit-id
 #: src/components/EmergencyVideoModal.jsx:112
