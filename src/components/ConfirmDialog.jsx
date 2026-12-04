@@ -27,13 +27,17 @@ export default function ConfirmDialog({
   cancelLabel,
   confirmLabel,
   confirmVariant = 'destructive',
+  secondaryLabel,
+  secondaryVariant = 'destructive',
   onCancel,
   onConfirm,
+  onSecondary,
 }) {
   const dialogRef = useRef(null);
   const cancelRef = useRef(null);
   const onCancelRef = useRef(onCancel);
   const onConfirmRef = useRef(onConfirm);
+  const onSecondaryRef = useRef(onSecondary);
   // True once an explicit button has resolved the dialog, so the close event
   // does not run the cancel path a second time.
   const resolvedRef = useRef(false);
@@ -43,6 +47,7 @@ export default function ConfirmDialog({
   useEffect(() => {
     onCancelRef.current = onCancel;
     onConfirmRef.current = onConfirm;
+    onSecondaryRef.current = onSecondary;
   });
 
   useEffect(() => {
@@ -92,6 +97,11 @@ export default function ConfirmDialog({
     onResolved();
   }
 
+  const hasSecondary = Boolean(secondaryLabel && onSecondary);
+  const variantClass = (variant) => (
+    variant === 'primary' ? 'confirm-primary-btn' : 'confirm-destructive-btn'
+  );
+
   return (
     <dialog
       ref={dialogRef}
@@ -102,18 +112,40 @@ export default function ConfirmDialog({
     >
       <h2 id={`${id}-title`} className="confirm-dialog-title">{title}</h2>
       <p id={`${id}-prompt`} className="confirm-dialog-prompt">{prompt}</p>
-      <div className="confirm-dialog-actions">
-        <button ref={cancelRef} type="button" className="confirm-cancel-btn" onClick={() => resolveWith(onCancelRef.current)}>
-          {cancelLabel}
-        </button>
-        <button
-          type="button"
-          className={confirmVariant === 'primary' ? 'confirm-primary-btn' : 'confirm-destructive-btn'}
-          onClick={() => resolveWith(onConfirmRef.current)}
-        >
-          {confirmLabel}
-        </button>
-      </div>
+      {hasSecondary ? (
+        <div className="confirm-dialog-actions confirm-dialog-actions--stacked">
+          <button
+            type="button"
+            className={variantClass(confirmVariant)}
+            onClick={() => resolveWith(onConfirmRef.current)}
+          >
+            {confirmLabel}
+          </button>
+          <button
+            type="button"
+            className={variantClass(secondaryVariant)}
+            onClick={() => resolveWith(onSecondaryRef.current)}
+          >
+            {secondaryLabel}
+          </button>
+          <button ref={cancelRef} type="button" className="confirm-cancel-btn" onClick={() => resolveWith(onCancelRef.current)}>
+            {cancelLabel}
+          </button>
+        </div>
+      ) : (
+        <div className="confirm-dialog-actions">
+          <button ref={cancelRef} type="button" className="confirm-cancel-btn" onClick={() => resolveWith(onCancelRef.current)}>
+            {cancelLabel}
+          </button>
+          <button
+            type="button"
+            className={variantClass(confirmVariant)}
+            onClick={() => resolveWith(onConfirmRef.current)}
+          >
+            {confirmLabel}
+          </button>
+        </div>
+      )}
     </dialog>
   );
 }

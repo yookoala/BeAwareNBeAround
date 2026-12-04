@@ -1,14 +1,15 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { I18nProvider } from '@lingui/react';
 import { activateLocale, i18n } from '../i18n/setup';
+import * as emergencyPdf from '../utils/emergencyPdf';
 import EmergencyPage from './EmergencyPage';
 
-function renderEmergency(locale = 'zh-HK') {
+function renderEmergency(locale = 'zh-HK', props = {}) {
   activateLocale(locale);
   return render(
     <I18nProvider i18n={i18n}>
-      <EmergencyPage language={locale} />
+      <EmergencyPage language={locale} {...props} />
     </I18nProvider>,
   );
 }
@@ -19,6 +20,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.restoreAllMocks();
   vi.useRealTimers();
 });
 
@@ -158,4 +160,119 @@ test('video recording starts timer silently if idle, opens preview modal on capt
 
   unmount();
   expect(revokeObjectURL).toHaveBeenCalledWith('blob:captured-seizure');
+});
+
+test('export usage record button stays hidden initially and appears below Call 999 after any tracked action, preserving log across reset', () => {
+  const exportSpy = vi.spyOn(emergencyPdf, 'exportEmergencyLogPdf').mockReturnValue({
+    filename: 'EFHK-emergency-log-20261202-180000.pdf',
+    pdfBytes: new Uint8Array([0x25, 0x50, 0x44, 0x46]),
+    pageCount: 1,
+  });
+
+  const { container } = renderEmergency('en');
+
+  // Initially hidden; untracked controls (tile tap, loop toggle) do not reveal it.
+  expect(screen.queryByRole('button', { name: /Export Usage Record/ })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: /A Area/ }));
+  fireEvent.click(screen.getByRole('button', { name: 'Toggle loop' }));
+  expect(screen.queryByRole('button', { name: /Export Usage Record/ })).not.toBeInTheDocument();
+
+  // Start timer -> reveals Export button directly below Call 999
+  fireEvent.click(screen.getByRole('button', { name: /Start Seizure Timer/ }));
+  const exportBtn = screen.getByRole('button', { name: /Export Usage Record/ });
+  expect(exportBtn).toBeInTheDocument();
+  const call999 = screen.getByRole('link', { name: /CALL 999 AMBULANCE/ });
+  expect(call999.compareDocumentPosition(exportBtn) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(container.querySelector('.emergency-actions .emergency-btn-export')).toBe(exportBtn);
+
+  // Advance timer, pause, resume, voice pause/play, record video, call 999, reset
+  act(() => { vi.advanceTimersByTime(10000); });
+  fireEvent.click(screen.getByRole('button', { name: /Pause Timer/ }));
+  act(() => { vi.advanceTimersByTime(5000); });
+  fireEvent.click(screen.getByRole('button', { name: /Resume Timer/ }));
+  act(() => { vi.advanceTimersByTime(4000); });
+  fireEvent.click(screen.getByRole('button', { name: 'Pause' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  fireEvent.click(screen.getByRole('button', { name: /Record Seizure Video/ }));
+  fireEvent.click(call999);
+  fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
+
+  // Export button remains visible after Reset
+  expect(screen.getByRole('button', { name: /Export Usage Record/ })).toBeInTheDocument();
+
+  fireEvent.click(exportBtn);
+  expect(exportSpy).toHaveBeenCalledTimes(1);
+  const callArgs = exportSpy.mock.calls[0][0];
+  expect(callArgs.locale).toBe('en');
+  expect(callArgs.entries.map((entry) => entry.actionType)).toEqual([
+    'timer_start',
+    'timer_pause',
+    'timer_resume',
+    'voice_pause',
+    'voice_play',
+    'record_video',
+    'call_999',
+    'timer_reset',
+  ]);
+  // Timer reset captures pre-reset elapsed time (10s + 4s = 14s)
+  expect(callArgs.entries[callArgs.entries.length - 1].elapsedSeconds).toBe(14);
+});
+
+test('leaving dialog shows 2 buttons when no actions exist and 3 export choices when actions exist', () => {
+  const exportSpy = vi.spyOn(emergencyPdf, 'exportEmergencyLogPdf').mockReturnValue({
+    filename: 'EFHK-emergency-log-20261202-180000.pdf',
+    pdfBytes: new Uint8Array([0x25, 0x50, 0x44, 0x46]),
+    pageCount: 1,
+  });
+  const onCloseQuitDialog = vi.fn();
+  const onConfirmQuit = vi.fn();
+
+  const { rerender } = renderEmergency('en', {
+    quitDialogOpen: true,
+    onCloseQuitDialog,
+    onConfirmQuit,
+  });
+
+  // No actions yet -> standard 2-button dialog
+  const noActionDialog = screen.getByRole('dialog', { name: 'Quit Emergency Mode?' });
+  expect(within(noActionDialog).getAllByRole('button').map((b) => b.textContent)).toEqual(['Cancel', 'Quit']);
+  fireEvent.click(within(noActionDialog).getByRole('button', { name: 'Cancel' }));
+  expect(onCloseQuitDialog).toHaveBeenCalledTimes(1);
+
+  // Close dialog, take an action, then reopen leaving dialog
+  rerender(
+    <I18nProvider i18n={i18n}>
+      <EmergencyPage
+        language="en"
+        quitDialogOpen={false}
+        onCloseQuitDialog={onCloseQuitDialog}
+        onConfirmQuit={onConfirmQuit}
+      />
+    </I18nProvider>,
+  );
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  rerender(
+    <I18nProvider i18n={i18n}>
+      <EmergencyPage
+        language="en"
+        quitDialogOpen
+        onCloseQuitDialog={onCloseQuitDialog}
+        onConfirmQuit={onConfirmQuit}
+      />
+    </I18nProvider>,
+  );
+
+  const exportDialog = screen.getByRole('dialog', { name: 'Quit Emergency Mode?' });
+  expect(within(exportDialog).getByText(/doctor's reference/i)).toBeInTheDocument();
+  expect(within(exportDialog).getByRole('button', { name: 'Cancel' })).toHaveFocus();
+  expect(within(exportDialog).getAllByRole('button').map((b) => b.textContent)).toEqual([
+    'Export PDF & Quit',
+    'Quit without Exporting',
+    'Cancel',
+  ]);
+
+  // Export PDF & Quit triggers PDF export AND confirms quit
+  fireEvent.click(within(exportDialog).getByRole('button', { name: 'Export PDF & Quit' }));
+  expect(exportSpy).toHaveBeenCalledTimes(1);
+  expect(onConfirmQuit).toHaveBeenCalledTimes(1);
 });

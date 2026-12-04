@@ -1,10 +1,15 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { expect, test, vi } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { I18nProvider } from '@lingui/react';
 import { MemoryRouter, useNavigate } from 'react-router-dom';
 import { AppRoutes } from './App';
 import { resolveRouterBasename } from './utils/routerBase';
 import { activateLocale, i18n } from './i18n/setup';
+import * as emergencyPdf from './utils/emergencyPdf';
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 function canonicalizeCounterUrl(rawUrl) {
   const parsed = new URL(rawUrl);
@@ -216,6 +221,29 @@ test('quitting emergency mode when opened directly falls back to /', async () =>
 
   fireEvent.click(await screen.findByRole('button', { name: '返回' }));
   fireEvent.click(screen.getByRole('button', { name: '退出' }));
+  expect(await screen.findByRole('heading', { name: "Be Aware n' Be Around" })).toBeInTheDocument();
+});
+
+test('emergency Back button offers PDF export for doctor reference after actions and exports on Export PDF & Quit', async () => {
+  const exportSpy = vi.spyOn(emergencyPdf, 'exportEmergencyLogPdf').mockReturnValue({
+    filename: 'EFHK-emergency-log-20261204-142000.pdf',
+    pdfBytes: new Uint8Array([0x25, 0x50, 0x44, 0x46]),
+    pageCount: 1,
+  });
+
+  renderShell(['/emergency']);
+
+  fireEvent.click(await screen.findByRole('button', { name: /開始發作計時/ }));
+  fireEvent.click(screen.getByRole('button', { name: '返回' }));
+
+  const dialog = screen.getByRole('dialog', { name: '退出緊急模式？' });
+  expect(dialog).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: '取消' })).toHaveFocus();
+  expect(screen.getByRole('button', { name: '不匯出並退出' })).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole('button', { name: '匯出 PDF 並退出' }));
+  expect(exportSpy).toHaveBeenCalledTimes(1);
+  expect(exportSpy.mock.calls[0][0].entries).toHaveLength(1);
   expect(await screen.findByRole('heading', { name: "Be Aware n' Be Around" })).toBeInTheDocument();
 });
 

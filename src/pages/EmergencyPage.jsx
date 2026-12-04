@@ -3,7 +3,11 @@ import { t } from '@lingui/core/macro';
 import usePageBodyClass from '../hooks/usePageBodyClass';
 import { useSeizureTimer } from '../hooks/useSeizureTimer';
 import { useEmergencyVoiceLoop } from '../hooks/useEmergencyVoiceLoop';
+import { EMERGENCY_ACTIONS, useEmergencyActivityLog } from '../hooks/useEmergencyActivityLog';
+import ConfirmDialog from '../components/ConfirmDialog';
 import EmergencyVideoModal from '../components/EmergencyVideoModal';
+import { getAppBuildInfo } from '../utils/appVersion';
+import { exportEmergencyLogPdf } from '../utils/emergencyPdf';
 import '../styles/emergency.css';
 
 function formatTime(totalSeconds) {
@@ -12,13 +16,35 @@ function formatTime(totalSeconds) {
   return `${mins}:${secs}`;
 }
 
-export default function EmergencyPage({ language }) {
+function resolveLocalLogoUrl() {
+  const base = import.meta.env.BASE_URL || '/';
+  return `${base.endsWith('/') ? base : `${base}/`}icon-192.png`;
+}
+
+export default function EmergencyPage({
+  language,
+  quitDialogOpen = false,
+  onCloseQuitDialog,
+  onConfirmQuit,
+}) {
   usePageBodyClass('page-emergency');
   const timer = useSeizureTimer();
   const voice = useEmergencyVoiceLoop({ locale: language, isOver5Min: timer.isOver5Min });
+  const activityLog = useEmergencyActivityLog();
   const videoInputRef = useRef(null);
   const videoUrlRef = useRef(null);
+  const logoImageRef = useRef(null);
   const [capturedVideo, setCapturedVideo] = useState(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.Image !== 'function') return undefined;
+    const img = new window.Image();
+    img.src = resolveLocalLogoUrl();
+    logoImageRef.current = img;
+    return () => {
+      logoImageRef.current = null;
+    };
+  }, []);
 
   useEffect(() => {
     document.body.classList.toggle('is-alert-5min', timer.isOver5Min);
@@ -102,21 +128,40 @@ export default function EmergencyPage({ language }) {
   const progressPercent = hasDuration ? (clampedTime / voice.duration) * 100 : 0;
 
   function handleToggleTimer() {
+    const elapsed = timer.getElapsedSeconds();
     if (timer.isRunning) {
+      activityLog.recordAction(EMERGENCY_ACTIONS.TIMER_PAUSE, elapsed);
       timer.pause();
       voice.stopLoop();
     } else {
+      activityLog.recordAction(
+        elapsed > 0 ? EMERGENCY_ACTIONS.TIMER_RESUME : EMERGENCY_ACTIONS.TIMER_START,
+        elapsed,
+      );
       timer.start();
       voice.startLoop(1);
     }
   }
 
   function handleResetTimer() {
+    const elapsed = timer.getElapsedSeconds();
+    activityLog.recordAction(EMERGENCY_ACTIONS.TIMER_RESET, elapsed);
     timer.reset();
     voice.reset();
   }
 
+  function handleVoiceTogglePlayPause() {
+    const elapsed = timer.getElapsedSeconds();
+    activityLog.recordAction(
+      isPlaying ? EMERGENCY_ACTIONS.VOICE_PAUSE : EMERGENCY_ACTIONS.VOICE_PLAY,
+      elapsed,
+    );
+    voice.togglePlayPause();
+  }
+
   function handleRecordVideoClick() {
+    const elapsed = timer.getElapsedSeconds();
+    activityLog.recordAction(EMERGENCY_ACTIONS.RECORD_VIDEO, elapsed);
     timer.startIfIdle();
     voice.suspend();
     const input = videoInputRef.current;
@@ -124,6 +169,58 @@ export default function EmergencyPage({ language }) {
       input.value = '';
       input.click();
     }
+  }
+
+  function handleCall999Click() {
+    const elapsed = timer.getElapsedSeconds();
+    activityLog.recordAction(EMERGENCY_ACTIONS.CALL_999, elapsed);
+  }
+
+  function handleExportUsageRecord() {
+    if (!activityLog.hasActions) return;
+    const labels = {
+      organizationName: t({ id: 'organization.logoAlt', message: 'Epilepsy Foundation of Hong Kong' }),
+      appTitle: t({ id: 'header.brandTitle', message: 'EFHK Epilepsy Toolkit' }),
+      campaignSubtitle: t({ id: 'app.title', message: "Be Aware n' Be Around" }),
+      documentTitle: t({ id: 'emergency.pdf.title', message: 'Emergency Mode Usage Record' }),
+      badge: t({ id: 'emergency.badge', message: 'EMERGENCY' }),
+      exportedAtLabel: t({ id: 'emergency.pdf.exportedAt', message: 'Exported At' }),
+      timeZoneLabel: t({ id: 'emergency.pdf.timeZone', message: 'Time Zone' }),
+      totalActionsLabel: t({ id: 'emergency.pdf.totalActions', message: 'Recorded Actions' }),
+      appVersionLabel: t({ id: 'emergency.pdf.appVersion', message: 'App Version' }),
+      colIndex: t({ id: 'emergency.pdf.colIndex', message: '#' }),
+      colTime: t({ id: 'emergency.pdf.colTime', message: 'Time (Local)' }),
+      colAction: t({ id: 'emergency.pdf.colAction', message: 'Action' }),
+      colTimer: t({ id: 'emergency.pdf.colTimer', message: 'Timer' }),
+      footerNote: t({
+        id: 'emergency.pdf.footerNote',
+        message: "For doctor's reference · Generated locally on device (never uploaded)",
+      }),
+      pageOf: (page, total) => t({ id: 'emergency.pdf.pageOf', message: `Page ${page} / ${total}` }),
+      actionLabels: {
+        [EMERGENCY_ACTIONS.TIMER_START]: t({ id: 'emergency.log.timerStart', message: 'Start Seizure Timer' }),
+        [EMERGENCY_ACTIONS.TIMER_RESUME]: t({ id: 'emergency.log.timerResume', message: 'Resume Seizure Timer' }),
+        [EMERGENCY_ACTIONS.TIMER_PAUSE]: t({ id: 'emergency.log.timerPause', message: 'Pause Seizure Timer' }),
+        [EMERGENCY_ACTIONS.TIMER_RESET]: t({ id: 'emergency.log.timerReset', message: 'Reset Seizure Timer' }),
+        [EMERGENCY_ACTIONS.VOICE_PLAY]: t({ id: 'emergency.log.voicePlay', message: 'Play Voice Guide' }),
+        [EMERGENCY_ACTIONS.VOICE_PAUSE]: t({ id: 'emergency.log.voicePause', message: 'Pause Voice Guide' }),
+        [EMERGENCY_ACTIONS.RECORD_VIDEO]: t({ id: 'emergency.log.recordVideo', message: 'Record Seizure Video' }),
+        [EMERGENCY_ACTIONS.CALL_999]: t({ id: 'emergency.log.call999', message: 'Call 999 Ambulance' }),
+      },
+    };
+
+    exportEmergencyLogPdf({
+      entries: activityLog.entries,
+      labels,
+      locale: language,
+      appVersion: getAppBuildInfo().version,
+      logoImage: logoImageRef.current,
+    });
+  }
+
+  function handleExportAndQuit() {
+    handleExportUsageRecord();
+    onConfirmQuit?.();
   }
 
   function handleVideoCaptured(event) {
@@ -146,7 +243,7 @@ export default function EmergencyPage({ language }) {
   }
 
   return (
-    <div className="emergency-workspace">
+    <div className={`emergency-workspace${activityLog.hasActions ? ' has-usage-record' : ''}`}>
       <section className="emergency-loop-card" aria-label={t({ id: 'emergency.loopAriaLabel', message: 'Looping First-Aid Announcement' })}>
         <div className="emergency-loop-body">
           <div className="emergency-keypad-frame">
@@ -184,7 +281,7 @@ export default function EmergencyPage({ language }) {
             aria-label={isPlaying
               ? t({ id: 'emergency.pause', message: 'Pause' })
               : t({ id: 'emergency.play', message: 'Play' })}
-            onClick={voice.togglePlayPause}
+            onClick={handleVoiceTogglePlayPause}
           >
             {isPlaying ? (
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -269,9 +366,19 @@ export default function EmergencyPage({ language }) {
           {t({ id: 'emergency.recordVideoBtn', message: '📹 Record Seizure Video (For Doctor)' })}
         </button>
 
-        <a href="tel:999" className="emergency-btn-call-999">
+        <a href="tel:999" className="emergency-btn-call-999" onClick={handleCall999Click}>
           {t({ id: 'emergency.call999Btn', message: '🚑 CALL 999 AMBULANCE' })}
         </a>
+
+        {activityLog.hasActions && (
+          <button
+            type="button"
+            className="emergency-btn-export"
+            onClick={handleExportUsageRecord}
+          >
+            {t({ id: 'emergency.exportUsageRecord', message: '📄 Export Usage Record' })}
+          </button>
+        )}
       </section>
 
       <input
@@ -289,6 +396,37 @@ export default function EmergencyPage({ language }) {
           videoUrl={capturedVideo.url}
           onClose={handleCloseVideoModal}
         />
+      )}
+
+      {quitDialogOpen && (
+        activityLog.hasActions ? (
+          <ConfirmDialog
+            id="emergency-quit-dialog"
+            title={t({ id: 'emergency.quitTitle', message: 'Quit Emergency Mode?' })}
+            prompt={t({
+              id: 'emergency.quitExportPrompt',
+              message: "Leaving Emergency Mode will stop the seizure timer and voice guide. Would you like to export the current usage record as a PDF for your doctor's reference?",
+            })}
+            confirmLabel={t({ id: 'emergency.quitExportAndLeave', message: 'Export PDF & Quit' })}
+            confirmVariant="primary"
+            secondaryLabel={t({ id: 'emergency.quitWithoutExport', message: 'Quit without Exporting' })}
+            secondaryVariant="destructive"
+            cancelLabel={t({ id: 'emergency.quitCancel', message: 'Cancel' })}
+            onConfirm={handleExportAndQuit}
+            onSecondary={() => onConfirmQuit?.()}
+            onCancel={() => onCloseQuitDialog?.()}
+          />
+        ) : (
+          <ConfirmDialog
+            id="emergency-quit-dialog"
+            title={t({ id: 'emergency.quitTitle', message: 'Quit Emergency Mode?' })}
+            prompt={t({ id: 'emergency.quitPrompt', message: 'Leaving Emergency Mode will stop the seizure timer and voice guide.' })}
+            cancelLabel={t({ id: 'emergency.quitCancel', message: 'Cancel' })}
+            confirmLabel={t({ id: 'emergency.quitConfirm', message: 'Quit' })}
+            onCancel={() => onCloseQuitDialog?.()}
+            onConfirm={() => onConfirmQuit?.()}
+          />
+        )
       )}
     </div>
   );

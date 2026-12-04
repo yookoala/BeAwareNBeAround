@@ -29,6 +29,11 @@ msgid "whatIs.awareHeading"
 msgstr "「Be Aware」—— 知識的力量（保持警覺與認知）"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:191
+msgid "emergency.pdf.colIndex"
+msgstr "#"
+
+#. js-lingui-explicit-id
 #: src/components/SubViewLayout.jsx:5
 msgid "subview.back"
 msgstr "← 返回"
@@ -154,12 +159,12 @@ msgid "whatIs.awareTime"
 msgstr "<0>為何要記錄時間——以及何時必須召喚救護車：</0>發作期間，大腦會消耗大量能量和氧氣。大多數腦癇發作會在 1 至 3 分鐘內自然停止。但如果抽搐持續<1>超過 5 分鐘</1>，代表大腦可能無法自行「煞停」這場電流風暴，必須立即召喚救護車，由醫護人員使用緊急藥物介入。此外，即使發作時間不足 5 分鐘，如出現以下情況亦應立即召喚救護車："
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:236
+#: src/pages/EmergencyPage.jsx:333
 msgid "emergency.timerLabel"
 msgstr "⏱️ 發作計時器（超過 5 分鐘須致電 999）"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:94
+#: src/pages/EmergencyPage.jsx:120
 msgid "emergency.btnPause"
 msgstr "⏸ 暫停計時"
 
@@ -169,22 +174,22 @@ msgid "video.label"
 msgstr "▶️ 急性腦癇發作處理動畫"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:96
+#: src/pages/EmergencyPage.jsx:122
 msgid "emergency.btnResume"
 msgstr "▶ 繼續計時"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:97
+#: src/pages/EmergencyPage.jsx:123
 msgid "emergency.btnStart"
 msgstr "▶ 開始發作計時"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:261
+#: src/pages/EmergencyPage.jsx:358
 msgid "emergency.dontsStrip"
 msgstr "⚠️ 切勿塞物入口 · 切勿強行按壓 · 安全時輕輕翻側"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:86
+#: src/pages/EmergencyPage.jsx:112
 msgid "emergency.timerAlert"
 msgstr "⚠️ 發作已超過 5 分鐘！請立即致電 999！"
 
@@ -226,6 +231,11 @@ msgid "resource.aboutToolkit.terms"
 msgstr "📄 應用程式使用條款"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:379
+msgid "emergency.exportUsageRecord"
+msgstr "📄 匯出使用記錄"
+
+#. js-lingui-explicit-id
 #: src/pages/ResourcePage.jsx:20
 msgid "resource.hub.events"
 msgstr "📅 最新活動"
@@ -252,7 +262,7 @@ msgid "setup.summary"
 msgstr "📲 安裝及使用指南"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:269
+#: src/pages/EmergencyPage.jsx:366
 msgid "emergency.recordVideoBtn"
 msgstr "📹 錄影發作過程（可供醫生參考）"
 
@@ -277,12 +287,12 @@ msgid "resource.moreLinks"
 msgstr "🔗 更多連結 (More Links)"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:273
+#: src/pages/EmergencyPage.jsx:370
 msgid "emergency.call999Btn"
 msgstr "🚑 立即致電 999 召喚救護車"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:71
+#: src/pages/EmergencyPage.jsx:97
 msgid "emergency.alert5MinTitle"
 msgstr "🚨 超過 5 分鐘緊急警告"
 
@@ -357,7 +367,7 @@ msgid "resource.legal.terms.s8Title"
 msgstr "8. 條款修訂、管轄法律及準據語言"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:47
+#: src/pages/EmergencyPage.jsx:73
 #: src/pages/FirstAidPage.jsx:28
 msgid "action.safe"
 msgstr "望"
@@ -366,6 +376,11 @@ msgstr "望"
 #: src/pages/ResourcePage.jsx:91
 msgid "resource.aboutToolkit.title"
 msgstr "關於「腦癎錦囊」"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:193
+msgid "emergency.pdf.colAction"
+msgstr "操作"
 
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:102
@@ -388,6 +403,11 @@ msgid "setup.androidLabel"
 msgstr "Android："
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:190
+msgid "emergency.pdf.appVersion"
+msgstr "應用程式版本"
+
+#. js-lingui-explicit-id
 #: src/pages/ResourceLegalPage.jsx:47
 msgid "resource.legal.privacy.title"
 msgstr "應用程式私隱政策"
@@ -403,7 +423,7 @@ msgid "resource.versionDialog.title"
 msgstr "應用程式版本"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:48
+#: src/pages/EmergencyPage.jsx:74
 #: src/pages/FirstAidPage.jsx:34
 msgid "action.safeShort"
 msgstr "望清環境"
@@ -419,6 +439,7 @@ msgid "emergency.videoModalClose"
 msgstr "返回急救"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:184
 #: src/pages/FirstAidPage.jsx:105
 msgid "app.title"
 msgstr "Be Aware n' Be Around"
@@ -439,7 +460,7 @@ msgid "resource.legal.terms.s1Body"
 msgstr "閣下存取、安裝或使用由香港腦癇基金會（「本會」）提供的「腦癎錦囊」（「守望相助」）網頁應用程式及漸進式網頁應用程式（PWA），即表示同意受本使用條款約束。如閣下不同意本條款，請停止使用本應用程式。"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:40
+#: src/pages/EmergencyPage.jsx:66
 #: src/pages/FirstAidPage.jsx:27
 msgid "action.stay"
 msgstr "守"
@@ -450,18 +471,24 @@ msgid "header.slogan"
 msgstr "守、望、相、助"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:64
+#: src/pages/EmergencyPage.jsx:208
+msgid "emergency.log.call999"
+msgstr "致電 999 召喚救護車"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:90
 msgid "emergency.step4Desc"
 msgstr "若超過 5 分鐘、連續發作、受傷、水中發作、懷孕或有任何疑慮，立即致電 999。"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:41
+#: src/pages/EmergencyPage.jsx:67
 #: src/pages/FirstAidPage.jsx:33
 msgid "action.stayShort"
 msgstr "守候計時"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:128
+#: src/pages/EmergencyPage.jsx:414
+#: src/pages/EmergencyPage.jsx:424
 msgid "emergency.quitCancel"
 msgstr "取消"
 
@@ -502,7 +529,7 @@ msgid "resource.versionDialog.copy"
 msgstr "複製"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:61
+#: src/pages/EmergencyPage.jsx:87
 #: src/pages/FirstAidPage.jsx:30
 msgid "action.help"
 msgstr "助"
@@ -516,6 +543,7 @@ msgstr "教育模式"
 #: src/components/AppHeader.jsx:72
 #: src/components/AppVersionDialog.jsx:110
 #: src/components/AppVersionDialog.jsx:136
+#: src/pages/EmergencyPage.jsx:183
 msgid "header.brandTitle"
 msgstr "腦癎錦囊"
 
@@ -550,7 +578,7 @@ msgid "resource.legal.terms.v1S5Body"
 msgstr "嵌入的 YouTube 影片及外部連結（包括本會社交媒體專頁及 Linktree）僅為方便使用而提供；本會無法控制第三方平台的可用性、安全性或內容，亦不就此承擔責任。"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:62
+#: src/pages/EmergencyPage.jsx:88
 #: src/pages/FirstAidPage.jsx:36
 msgid "action.helpShort"
 msgstr "適時求助"
@@ -562,16 +590,23 @@ msgstr "緊急"
 
 #. js-lingui-explicit-id
 #: src/components/AppHeader.jsx:76
+#: src/pages/EmergencyPage.jsx:186
 msgid "emergency.badge"
 msgstr "緊急模式"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:259
+#: src/pages/EmergencyPage.jsx:356
 msgid "emergency.actionsAriaLabel"
 msgstr "緊急行動"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:185
+msgid "emergency.pdf.title"
+msgstr "緊急模式使用記錄"
+
+#. js-lingui-explicit-id
 #: src/components/AppHeader.jsx:68
+#: src/pages/EmergencyPage.jsx:182
 msgid "organization.logoAlt"
 msgstr "香港腦癇基金會"
 
@@ -596,6 +631,16 @@ msgid "resource.title"
 msgstr "香港腦癇基金會 資源中心"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:410
+msgid "emergency.quitExportAndLeave"
+msgstr "匯出 PDF 並退出"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:187
+msgid "emergency.pdf.exportedAt"
+msgstr "匯出時間"
+
+#. js-lingui-explicit-id
 #: src/components/BottomNav.jsx:19
 msgid "nav.firstAid"
 msgstr "指南"
@@ -609,6 +654,11 @@ msgstr "急救行動"
 #: src/components/FirstAidPlaylist.jsx:140
 msgid "playlist.cardLabel"
 msgstr "急救語音指引"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:195
+msgid "emergency.pdf.footerNote"
+msgstr "僅供醫生參考 · 於本機裝置生成（不會上傳）"
 
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:54
@@ -657,9 +707,14 @@ msgid "language.selectorLabel"
 msgstr "語言"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:127
+#: src/pages/EmergencyPage.jsx:423
 msgid "emergency.quitPrompt"
 msgstr "離開緊急模式會停止發作計時器同語音指引。"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:406
+msgid "emergency.quitExportPrompt"
+msgstr "離開緊急模式會停止發作計時器同語音指引。要唔要將今次嘅使用記錄匯出為 PDF，供醫生參考？"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:39
@@ -667,12 +722,12 @@ msgid "playlist.loading"
 msgstr "載入中…"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:150
+#: src/pages/EmergencyPage.jsx:247
 msgid "emergency.loopAriaLabel"
 msgstr "循環急救語音指示"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:50
+#: src/pages/EmergencyPage.jsx:76
 msgid "emergency.step2Desc"
 msgstr "移開附近堅硬或尖銳物品，用外套或背囊等軟物墊著患者頭部。"
 
@@ -682,7 +737,7 @@ msgid "playlist.mute"
 msgstr "靜音"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:57
+#: src/pages/EmergencyPage.jsx:83
 msgid "emergency.step3Desc"
 msgstr "切勿塞任何物品入口或強行按壓；安全且不勉強用力時，輕輕翻側至復原臥式。"
 
@@ -702,7 +757,12 @@ msgid "setup.iosInstructions"
 msgstr "使用 Safari 瀏覽器開啟此網頁，點擊「分享」圖示，然後選擇「加入主畫面」。"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:185
+#: src/pages/EmergencyPage.jsx:199
+msgid "emergency.pdf.pageOf"
+msgstr "第 {page} / {total} 頁"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:282
 msgid "emergency.pause"
 msgstr "暫停"
 
@@ -712,7 +772,17 @@ msgid "playlist.pause"
 msgstr "暫停"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:186
+#: src/pages/EmergencyPage.jsx:203
+msgid "emergency.log.timerPause"
+msgstr "暫停發作計時"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:206
+msgid "emergency.log.voicePause"
+msgstr "暫停語音指引"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:283
 msgid "emergency.play"
 msgstr "播放"
 
@@ -727,12 +797,17 @@ msgid "playlist.repeatOnce"
 msgstr "全部播放一次"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:205
+msgid "emergency.log.voicePlay"
+msgstr "播放語音指引"
+
+#. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:91
 msgid "playlist.error"
 msgstr "播放失敗，請按播放重試。"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:211
+#: src/pages/EmergencyPage.jsx:308
 msgid "emergency.seekLabel"
 msgstr "播放位置"
 
@@ -762,20 +837,36 @@ msgid "faq.question4"
 msgstr "Q3: 為什麼點擊次數沒有立即更新？"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:129
+#: src/pages/EmergencyPage.jsx:425
 msgid "emergency.quitConfirm"
 msgstr "退出"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:126
+#: src/pages/EmergencyPage.jsx:405
+#: src/pages/EmergencyPage.jsx:422
 msgid "emergency.quitTitle"
 msgstr "退出緊急模式？"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:54
+#: src/pages/EmergencyPage.jsx:412
+msgid "emergency.quitWithoutExport"
+msgstr "不匯出並退出"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:80
 #: src/pages/FirstAidPage.jsx:29
 msgid "action.side"
 msgstr "相"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:207
+msgid "emergency.log.recordVideo"
+msgstr "錄影發作過程"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:189
+msgid "emergency.pdf.totalActions"
+msgstr "記錄操作次數"
 
 #. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:293
@@ -799,9 +890,14 @@ msgid "playlist.repeatOne"
 msgstr "循環播放單段"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:254
+#: src/pages/EmergencyPage.jsx:351
 msgid "emergency.btnReset"
 msgstr "重設"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:204
+msgid "emergency.log.timerReset"
+msgstr "重設發作計時"
 
 #. js-lingui-explicit-id
 #: src/components/BottomNav.jsx:23
@@ -809,7 +905,12 @@ msgid "nav.resource"
 msgstr "資源"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:55
+#: src/pages/EmergencyPage.jsx:202
+msgid "emergency.log.timerResume"
+msgstr "繼續發作計時"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:81
 #: src/pages/FirstAidPage.jsx:35
 msgid "action.sideShort"
 msgstr "相助側臥"
@@ -835,7 +936,7 @@ msgid "header.subtitle"
 msgstr "處理急性腦癇發作的口訣"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:234
+#: src/pages/EmergencyPage.jsx:331
 msgid "emergency.timerAriaLabel"
 msgstr "發作計時器"
 
@@ -867,37 +968,42 @@ msgid "playlist.speedOption"
 msgstr "速度 {rate}×"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:91
+#: src/pages/EmergencyPage.jsx:201
+msgid "emergency.log.timerStart"
+msgstr "開始發作計時"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:117
 msgid "emergency.timerReady"
 msgstr "按「開始計時」會自動啟動循環語音提示"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:43
+#: src/pages/EmergencyPage.jsx:69
 msgid "emergency.step1Desc"
 msgstr "保持鎮定，留在患者身旁記錄發作時間，陪伴直至完全清醒。"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:83
+#: src/pages/EmergencyPage.jsx:109
 msgid "emergency.liveIdleDesc"
 msgstr "保持冷靜，留在患者身邊，跟隨「守、望、相、助」步驟處理。"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:42
+#: src/pages/EmergencyPage.jsx:68
 msgid "emergency.step1Title"
 msgstr "第一步：守（保持冷靜、守候計時）"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:49
+#: src/pages/EmergencyPage.jsx:75
 msgid "emergency.step2Title"
 msgstr "第二步：望（觀察環境、墊護頭部）"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:56
+#: src/pages/EmergencyPage.jsx:82
 msgid "emergency.step3Title"
 msgstr "第三步：相（切勿塞口、安全側臥）"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:63
+#: src/pages/EmergencyPage.jsx:89
 msgid "emergency.step4Title"
 msgstr "第四步：助（適時召喚救護車）"
 
@@ -907,7 +1013,7 @@ msgid "setup.educationInstructions"
 msgstr "點擊顏色按鍵，手機會播放該步驟的急救指示。"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:74
+#: src/pages/EmergencyPage.jsx:100
 msgid "emergency.liveIdleTitle"
 msgstr "點按上方按鍵或「開始計時」啟動循環播報"
 
@@ -932,7 +1038,7 @@ msgid "whatIs.scienceHeading"
 msgstr "發作背後的科學原理"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:77
+#: src/pages/EmergencyPage.jsx:103
 msgid "emergency.alert5MinDesc"
 msgstr "抽搐已超過 5 分鐘，請立即按下方紅色按鈕致電 999 召喚救護車，並繼續保護患者頭部及保持氣道暢通。"
 
@@ -947,12 +1053,27 @@ msgid "resource.legal.privacy.v1S1Body"
 msgstr "本私隱政策說明由香港腦癇基金會（下稱「本會」或「我們」）營運的「腦癎錦囊」網頁應用程式及漸進式網頁應用程式（PWA），於您使用急性腦癇急救指南（守望相助）、緊急模式、離線語音提示及本會資源連結時如何處理相關資訊。"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:90
+#: src/pages/EmergencyPage.jsx:192
+msgid "emergency.pdf.colTime"
+msgstr "時間（本地）"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:188
+msgid "emergency.pdf.timeZone"
+msgstr "時區"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:194
+msgid "emergency.pdf.colTimer"
+msgstr "計時"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:116
 msgid "emergency.timerPaused"
 msgstr "計時已暫停"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:88
+#: src/pages/EmergencyPage.jsx:114
 msgid "emergency.timerRunning"
 msgstr "正在計時……請保持冷靜，陪伴患者"
 
@@ -967,7 +1088,7 @@ msgid "resource.legal.privacy.v1S3Body"
 msgstr "為了解本會公眾腦癇急救教育的推廣成效，當您開啟本應用程式或點擊急救指南「守望相助」按鈕時，系統會向本會計數器服務（epilepsy.org.hk/counter/）發送輕量級統計請求，記錄頁面網址、按鈕動作代碼、隨機產生的匿名瀏覽器安裝識別碼（儲存於瀏覽器 localStorage）、IP 位址、瀏覽器 User-Agent 及時間戳記。此過程絕不包含任何個人健康資料或影片檔案。計數器亦會尊重瀏覽器的「請勿追蹤」（DNT）及「全球私隱控制」（Sec-GPC）訊號，停用瀏覽記錄。"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:219
+#: src/pages/EmergencyPage.jsx:316
 msgid "emergency.loopToggle"
 msgstr "循環播放"
 

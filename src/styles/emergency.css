@@ -470,6 +470,55 @@ body.page-emergency.is-alert-5min .emergency-btn-call-999 {
   animation: emergencyPulseRing 1.2s infinite;
 }
 
+body.page-emergency .emergency-btn-export {
+  width: 100%;
+  min-height: 48px;
+  border: 2px solid #334155;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: clamp(0.92rem, 3.8vw, 1.02rem);
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+body.page-emergency .emergency-btn-export:hover {
+  background: #f8fafc;
+  border-color: #0f172a;
+}
+
+body.page-emergency .emergency-btn-export:focus-visible {
+  outline: 3px solid var(--em-brand-orange);
+  outline-offset: 2px;
+}
+
+/* Slightly tighten spacing once the export button appears so all 3 zones remain comfortable on mobile. */
+body.page-emergency .emergency-workspace.has-usage-record {
+  gap: 8px;
+}
+
+body.page-emergency .emergency-workspace.has-usage-record .emergency-timer-card {
+  padding: 12px 14px 10px;
+}
+
+body.page-emergency .emergency-workspace.has-usage-record .emergency-actions {
+  gap: 8px;
+}
+
+body.page-emergency .emergency-workspace.has-usage-record .emergency-btn-record {
+  min-height: 50px;
+}
+
+body.page-emergency .emergency-workspace.has-usage-record .emergency-btn-call-999 {
+  min-height: 56px;
+}
+
 @keyframes emergencyPulseRing {
   0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.65); }
   70% { box-shadow: 0 0 0 12px rgba(220, 38, 38, 0); }
@@ -479,7 +528,8 @@ body.page-emergency.is-alert-5min .emergency-btn-call-999 {
 body.page-emergency .emergency-btn-timer-primary:active,
 body.page-emergency .emergency-btn-timer-reset:active,
 body.page-emergency .emergency-btn-record:active,
-body.page-emergency .emergency-btn-call-999:active {
+body.page-emergency .emergency-btn-call-999:active,
+body.page-emergency .emergency-btn-export:active {
   transform: scale(0.98);
 }
 

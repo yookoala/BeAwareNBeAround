@@ -91,3 +91,31 @@ test('Delete closes the dialog first, confirms, and does not also cancel', () =>
   expect(handlers.onConfirm).toHaveBeenCalledTimes(1);
   expect(handlers.onCancel).not.toHaveBeenCalled();
 });
+
+test('supports an optional third stacked action while keeping Cancel focused on open', () => {
+  const onSecondary = vi.fn();
+  const { handlers, dialog } = openDialog({
+    title: 'Quit Emergency Mode?',
+    prompt: 'Export the current usage record for the doctor?',
+    confirmLabel: 'Export PDF & Quit',
+    confirmVariant: 'primary',
+    secondaryLabel: 'Quit without Exporting',
+    secondaryVariant: 'destructive',
+    onSecondary,
+  });
+
+  const actions = dialog.querySelector('.confirm-dialog-actions');
+  expect(actions).toHaveClass('confirm-dialog-actions--stacked');
+  expect(within(dialog).getAllByRole('button').map((button) => button.textContent)).toEqual([
+    'Export PDF & Quit',
+    'Quit without Exporting',
+    'Cancel',
+  ]);
+  expect(within(dialog).getByRole('button', { name: 'Cancel' })).toHaveFocus();
+
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Quit without Exporting' }));
+  expect(dialog.open).toBe(false);
+  expect(onSecondary).toHaveBeenCalledTimes(1);
+  expect(handlers.onConfirm).not.toHaveBeenCalled();
+  expect(handlers.onCancel).not.toHaveBeenCalled();
+});

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { t } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { activateLocale, i18n } from './i18n/setup';
@@ -9,7 +8,6 @@ import { useAutoHideChrome } from './hooks/useAutoHideChrome';
 import { useClickCounter } from './hooks/useClickCounter';
 import { AppHeader } from './components/AppHeader';
 import { BottomNav } from './components/BottomNav';
-import ConfirmDialog from './components/ConfirmDialog';
 import FirstAidPage from './pages/FirstAidPage';
 import GuideSubViewPage from './pages/GuideSubViewPage';
 import ResourcePage from './pages/ResourcePage';
@@ -33,7 +31,8 @@ export function AppRoutes() {
   const isSubView = normalizedPath.startsWith('/resource/')
     || normalizedPath.startsWith('/guide/');
   const chromeHidden = useAutoHideChrome();
-  const [emergencyQuitOpen, setEmergencyQuitOpen] = useState(false);
+  const [quitDialogLocationKey, setQuitDialogLocationKey] = useState(null);
+  const emergencyQuitOpen = isEmergency && quitDialogLocationKey === locationKey;
 
   useEffect(() => {
     setPwaReloadGuard(() => isEmergency);
@@ -81,7 +80,7 @@ export function AppRoutes() {
   }
 
   function handleQuitEmergency() {
-    setEmergencyQuitOpen(false);
+    setQuitDialogLocationKey(null);
     if (locationKey !== 'default') {
       navigate(-1);
       return;
@@ -98,7 +97,7 @@ export function AppRoutes() {
           onNavigateHome={navigateHome}
           hidden={!isEmergency && chromeHidden}
           emergencyMode={isEmergency}
-          onBack={isEmergency ? () => setEmergencyQuitOpen(true) : undefined}
+          onBack={isEmergency ? () => setQuitDialogLocationKey(locationKey) : undefined}
         />
       )}
       <Routes>
@@ -117,20 +116,19 @@ export function AppRoutes() {
           path="/resource/terms"
           element={<ResourceLegalPage variant="terms" language={language} onLanguageChange={changeLanguage} />}
         />
-        <Route path="/emergency" element={<EmergencyPage language={language} />} />
+        <Route
+          path="/emergency"
+          element={(
+            <EmergencyPage
+              language={language}
+              quitDialogOpen={emergencyQuitOpen}
+              onCloseQuitDialog={() => setQuitDialogLocationKey(null)}
+              onConfirmQuit={handleQuitEmergency}
+            />
+          )}
+        />
       </Routes>
       {!isEmergency && <BottomNav hidden={chromeHidden} />}
-      {isEmergency && emergencyQuitOpen && (
-        <ConfirmDialog
-          id="emergency-quit-dialog"
-          title={t({ id: 'emergency.quitTitle', message: 'Quit Emergency Mode?' })}
-          prompt={t({ id: 'emergency.quitPrompt', message: 'Leaving Emergency Mode will stop the seizure timer and voice guide.' })}
-          cancelLabel={t({ id: 'emergency.quitCancel', message: 'Cancel' })}
-          confirmLabel={t({ id: 'emergency.quitConfirm', message: 'Quit' })}
-          onCancel={() => setEmergencyQuitOpen(false)}
-          onConfirm={handleQuitEmergency}
-        />
-      )}
     </main>
   );
 }
