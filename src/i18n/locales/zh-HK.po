@@ -714,12 +714,12 @@ msgstr "語言"
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:431
 msgid "emergency.quitPrompt"
-msgstr "離開緊急模式會停止發作計時器同語音指引。"
+msgstr "離開緊急模式將停止發作計時器及語音指引。"
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:414
 msgid "emergency.quitExportPrompt"
-msgstr "離開緊急模式會停止發作計時器同語音指引。要唔要將今次嘅使用記錄匯出為 PDF，供醫生參考？"
+msgstr "離開緊急模式將停止發作計時器及語音指引。是否需要將本次使用記錄匯出為 PDF，以供醫生參考？"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:39

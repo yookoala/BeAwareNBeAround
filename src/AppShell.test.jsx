@@ -203,6 +203,7 @@ test('emergency mode hides the bottom nav, keeps the header pinned, and confirms
   fireEvent.click(screen.getByRole('button', { name: '返回' }));
   const dialog = screen.getByRole('dialog', { name: '退出緊急模式？' });
   expect(dialog).toBeInTheDocument();
+  expect(screen.getByText('離開緊急模式將停止發作計時器及語音指引。')).toBeInTheDocument();
   expect(screen.getByRole('button', { name: '取消' })).toHaveFocus();
 
   fireEvent.click(screen.getByRole('button', { name: '取消' }));
@@ -238,6 +239,7 @@ test('emergency Back button offers PDF export for doctor reference after actions
 
   const dialog = screen.getByRole('dialog', { name: '退出緊急模式？' });
   expect(dialog).toBeInTheDocument();
+  expect(screen.getByText('離開緊急模式將停止發作計時器及語音指引。是否需要將本次使用記錄匯出為 PDF，以供醫生參考？')).toBeInTheDocument();
   expect(screen.getByRole('button', { name: '取消' })).toHaveFocus();
   expect(screen.getByRole('button', { name: '不匯出並退出' })).toBeInTheDocument();
 
