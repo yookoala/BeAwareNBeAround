@@ -101,3 +101,64 @@ test('playlist rows count once while transport, settings, and automatic advancem
   }
   expect(mock.state().total).toBe(INITIAL_TOTAL + 1);
 });
+
+test('direct navigation to /resource then back to First Aid shows the landing click count and logs clicks against /', async ({ page }) => {
+  const mock = mockCounterRoute(page, { initialTotal: INITIAL_TOTAL });
+
+  await page.goto('/resource');
+  await expect(page.getByRole('heading', { name: '香港腦癇基金會 資源中心' })).toBeVisible();
+
+  const landingUrl = await page.evaluate(() => `${window.location.origin}/`);
+
+  await page.getByRole('link', { name: '指南' }).click();
+  const counter = page.locator('.counter-box');
+  await expect(counter.locator('.counter-value')).toHaveText(FORMATTED_TOTALS[0]);
+
+  await page.getByRole('button', { name: '守 守候計時', exact: true }).click();
+  await expect(counter.locator('.counter-value')).toHaveText(FORMATTED_TOTALS[1]);
+
+  const getRequests = mock.requests.filter((r) => r.method === 'GET');
+  expect(getRequests).toHaveLength(1);
+  expect(new URL(getRequests[0].url).searchParams.get('url')).toBe(landingUrl);
+
+  const visitPosts = mock.requests.filter((r) => r.method === 'POST' && r.body && r.body.action === undefined);
+  expect(visitPosts).toHaveLength(1);
+  expect(visitPosts[0].body.url).toBe(landingUrl);
+  expect(visitPosts[0].body.action_target).toBe('/resource');
+
+  const clickPosts = mock.requests.filter((r) => r.method === 'POST' && r.body?.action === 'click');
+  expect(clickPosts).toHaveLength(1);
+  expect(clickPosts[0].body.url).toBe(landingUrl);
+  expect(clickPosts[0].body.action_target).toBe('1');
+  expect(mock.state().total).toBe(INITIAL_TOTAL + 1);
+});
+
+test('direct navigation with query parameters (/?lang=en) still loads the canonical landing click count', async ({ page }) => {
+  const mock = mockCounterRoute(page, { initialTotal: INITIAL_TOTAL });
+
+  await page.goto('/?lang=en');
+  const landingUrl = await page.evaluate(() => `${window.location.origin}/`);
+
+  const counter = page.locator('.counter-box');
+  await expect(counter.locator('.counter-value')).toHaveText(FORMATTED_TOTALS[0]);
+
+  const getReq = mock.requests.find((r) => r.method === 'GET');
+  expect(new URL(getReq.url).searchParams.get('url')).toBe(landingUrl);
+
+  const visitPost = mock.requests.find((r) => r.method === 'POST' && r.body && r.body.action === undefined);
+  expect(visitPost.body.url).toBe(landingUrl);
+  expect(visitPost.body.action_target).toBe('/');
+});
+
+test('recovers from an initial counter GET failure on /resource when navigating back to First Aid', async ({ page }) => {
+  const mock = mockCounterRoute(page, { initialTotal: INITIAL_TOTAL, failNextGetCount: 1 });
+
+  await page.goto('/resource');
+  await expect(page.getByRole('heading', { name: '香港腦癇基金會 資源中心' })).toBeVisible();
+  await expect.poll(() => mock.requests.filter((r) => r.method === 'GET').length).toBe(1);
+
+  await page.getByRole('link', { name: '指南' }).click();
+  await expect(page.locator('.counter-box .counter-value')).toHaveText(FORMATTED_TOTALS[0]);
+  expect(mock.requests.filter((r) => r.method === 'GET')).toHaveLength(2);
+  expect(mock.requests.filter((r) => r.method === 'POST' && r.body && r.body.action === undefined)).toHaveLength(1);
+});
