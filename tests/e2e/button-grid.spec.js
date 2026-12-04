@@ -21,7 +21,7 @@ const LOCALE_BUTTONS = [
     items: [
       { char: '守', sub: '守候计时' },
       { char: '望', sub: '观察环境' },
-      { char: '相', sub: '护头侧卧' },
+      { char: '相', sub: '相助侧卧' },
       { char: '助', sub: '及时求助' },
     ],
   },

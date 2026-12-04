@@ -89,7 +89,7 @@ test('renders localized 4-button subtitles while keeping guide tiles single-char
   expect(readButtons()).toEqual([
     { char: '守', sub: '守候计时' },
     { char: '望', sub: '观察环境' },
-    { char: '相', sub: '护头侧卧' },
+    { char: '相', sub: '相助侧卧' },
     { char: '助', sub: '及时求助' },
   ]);
   expect(readTiles()).toEqual(['守', '望', '相', '助']);
@@ -284,7 +284,7 @@ test('switches the setup, guidance, FAQ, and footer content between languages ac
 
   const whatIsCard = openGuideSubView('💡 什麼是「守、望、相、助」', '/guide/what-is');
   expect(within(whatIsCard).getByRole('heading', { name: "什麼是「Be Aware n' Be Around」推廣活動？" })).toBeInTheDocument();
-  expect(within(whatIsCard).getByText(/由香港腦癇基金會推動的公眾教育計劃/)).toBeInTheDocument();
+  expect(within(whatIsCard).getByText(/由關注腦癇的香港組織推動的公眾教育計劃/)).toBeInTheDocument();
   expect(within(whatIsCard).getByRole('heading', { name: '發作背後的科學原理' })).toBeInTheDocument();
   expect(within(whatIsCard).getByText(/連續發作：/)).toBeInTheDocument();
   expect(within(whatIsCard).getByText(/為何要將患者翻側（復原臥式）：/)).toBeInTheDocument();
@@ -317,7 +317,7 @@ test('switches the setup, guidance, FAQ, and footer content between languages ac
 
   const englishWhatIsCard = openGuideSubView("💡 What is Be Aware n' Be Around?", '/guide/what-is');
   expect(within(englishWhatIsCard).getByRole('heading', { name: 'What is the "Be Aware n\' Be Around" Campaign?' })).toBeInTheDocument();
-  expect(within(englishWhatIsCard).getByText(/public education initiative by the Epilepsy Foundation of Hong Kong/)).toBeInTheDocument();
+  expect(within(englishWhatIsCard).getByText(/public education initiative by epilepsy related organisations of Hong Kong/)).toBeInTheDocument();
   expect(within(englishWhatIsCard).getByRole('heading', { name: 'The Science Behind the Seizure' })).toBeInTheDocument();
   expect(within(englishWhatIsCard).getByText(/Repeated seizures:/)).toBeInTheDocument();
   expect(within(englishWhatIsCard).getByText(/Why we roll them onto their side:/)).toBeInTheDocument();
@@ -336,7 +336,7 @@ test('switches the setup, guidance, FAQ, and footer content between languages ac
 
   const zhCnWhatIsCard = openGuideSubView('💡 什么是「守、望、相、助」', '/guide/what-is');
   expect(within(zhCnWhatIsCard).getByRole('heading', { name: "什么是“Be Aware n' Be Around”公众教育活动？" })).toBeInTheDocument();
-  expect(within(zhCnWhatIsCard).getByText(/由香港脑痫基金会发起的公众教育计划/)).toBeInTheDocument();
+  expect(within(zhCnWhatIsCard).getByText(/由关注癫痫的香港组织发起的公众教育计划/)).toBeInTheDocument();
   expect(within(zhCnWhatIsCard).getByRole('heading', { name: '癫痫发作背后的科学原理' })).toBeInTheDocument();
   expect(within(zhCnWhatIsCard).getByText(/连续发作：/)).toBeInTheDocument();
   await closeGuideSubView('← 返回');
