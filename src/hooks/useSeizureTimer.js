@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 const ALERT_THRESHOLD_SECONDS = 300;
 const TICK_INTERVAL_MS = 500;
 
-export function useSeizureTimer() {
+export function useSeizureTimer({ onReach5Min } = {}) {
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [isRunning, setIsRunning] = useState(false);
 
@@ -12,6 +12,12 @@ export function useSeizureTimer() {
   const intervalRef = useRef(null);
   const isRunningRef = useRef(false);
   const wakeLockRef = useRef(null);
+  const hasAlerted5MinRef = useRef(false);
+  const onReach5MinRef = useRef(onReach5Min);
+
+  useEffect(() => {
+    onReach5MinRef.current = onReach5Min;
+  });
 
   const computeElapsedSeconds = useCallback(() => {
     const totalMs = isRunningRef.current && startTimestampRef.current !== null
@@ -21,7 +27,12 @@ export function useSeizureTimer() {
   }, []);
 
   const syncElapsed = useCallback(() => {
-    setElapsedSeconds(computeElapsedSeconds());
+    const nextElapsed = computeElapsedSeconds();
+    setElapsedSeconds(nextElapsed);
+    if (nextElapsed >= ALERT_THRESHOLD_SECONDS && !hasAlerted5MinRef.current) {
+      hasAlerted5MinRef.current = true;
+      onReach5MinRef.current?.(nextElapsed);
+    }
   }, [computeElapsedSeconds]);
 
   const requestWakeLock = useCallback(async () => {
@@ -95,6 +106,7 @@ export function useSeizureTimer() {
     startTimestampRef.current = null;
     accumulatedMsRef.current = 0;
     isRunningRef.current = false;
+    hasAlerted5MinRef.current = false;
     setIsRunning(false);
     setElapsedSeconds(0);
     releaseWakeLock();

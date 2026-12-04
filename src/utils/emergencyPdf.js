@@ -567,7 +567,7 @@ export function renderEmergencyLogPages({
       actionLines,
       timerText: formatTimerDuration(entry.elapsedSeconds),
       rowHeight: Math.max(MIN_ROW_HEIGHT, contentHeight),
-      isEmergencyCall: entry.actionType === 'call_999',
+      isEmergencyCall: entry.actionType === 'call_999' || entry.actionType === 'timer_5min_alert',
     };
   });
   measureCanvas.width = 0;

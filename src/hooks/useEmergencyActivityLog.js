@@ -9,6 +9,7 @@ export const EMERGENCY_ACTIONS = Object.freeze({
   VOICE_PAUSE: 'voice_pause',
   RECORD_VIDEO: 'record_video',
   CALL_999: 'call_999',
+  TIMER_5MIN_ALERT: 'timer_5min_alert',
 });
 
 export function useEmergencyActivityLog() {

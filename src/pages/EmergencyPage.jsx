@@ -28,9 +28,13 @@ export default function EmergencyPage({
   onConfirmQuit,
 }) {
   usePageBodyClass('page-emergency');
-  const timer = useSeizureTimer();
-  const voice = useEmergencyVoiceLoop({ locale: language, isOver5Min: timer.isOver5Min });
   const activityLog = useEmergencyActivityLog();
+  const timer = useSeizureTimer({
+    onReach5Min: (elapsed) => {
+      activityLog.recordAction(EMERGENCY_ACTIONS.TIMER_5MIN_ALERT, elapsed);
+    },
+  });
+  const voice = useEmergencyVoiceLoop({ locale: language, isOver5Min: timer.isOver5Min });
   const videoInputRef = useRef(null);
   const videoUrlRef = useRef(null);
   const logoImageRef = useRef(null);
@@ -206,6 +210,10 @@ export default function EmergencyPage({
         [EMERGENCY_ACTIONS.VOICE_PAUSE]: t({ id: 'emergency.log.voicePause', message: 'Pause Voice Guide' }),
         [EMERGENCY_ACTIONS.RECORD_VIDEO]: t({ id: 'emergency.log.recordVideo', message: 'Record Seizure Video' }),
         [EMERGENCY_ACTIONS.CALL_999]: t({ id: 'emergency.log.call999', message: 'Call 999 Ambulance' }),
+        [EMERGENCY_ACTIONS.TIMER_5MIN_ALERT]: t({
+          id: 'emergency.log.timer5MinAlert',
+          message: '5-Minute Seizure Warning Reached',
+        }),
       },
     };
 

@@ -276,3 +276,40 @@ test('leaving dialog shows 2 buttons when no actions exist and 3 export choices 
   expect(exportSpy).toHaveBeenCalledTimes(1);
   expect(onConfirmQuit).toHaveBeenCalledTimes(1);
 });
+
+test('logs a 5-minute warning milestone entry once when timer reaches 05:00 and again only after reset', () => {
+  const exportSpy = vi.spyOn(emergencyPdf, 'exportEmergencyLogPdf').mockReturnValue({
+    filename: 'EFHK-emergency-log-20261202-180500.pdf',
+    pdfBytes: new Uint8Array([0x25, 0x50, 0x44, 0x46]),
+    pageCount: 1,
+  });
+
+  renderEmergency('en');
+
+  fireEvent.click(screen.getByRole('button', { name: /Start Seizure Timer/ }));
+  vi.setSystemTime(new Date('2026-12-02T10:05:00Z'));
+  act(() => { vi.advanceTimersByTime(500); });
+  // Additional ticks above 5 minutes must not duplicate the alert entry.
+  vi.setSystemTime(new Date('2026-12-02T10:05:15Z'));
+  act(() => { vi.advanceTimersByTime(1000); });
+
+  // System time is now 10:05:16Z (after 1000ms advance above); +5m => 10:10:16Z.
+  fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
+  fireEvent.click(screen.getByRole('button', { name: /Start Seizure Timer/ }));
+  vi.setSystemTime(new Date('2026-12-02T10:10:16Z'));
+  act(() => { vi.advanceTimersByTime(500); });
+
+  fireEvent.click(screen.getByRole('button', { name: /Export Usage Record/ }));
+  expect(exportSpy).toHaveBeenCalledTimes(1);
+  const { entries, labels } = exportSpy.mock.calls[0][0];
+  expect(entries.map((entry) => entry.actionType)).toEqual([
+    'timer_start',
+    'timer_5min_alert',
+    'timer_reset',
+    'timer_start',
+    'timer_5min_alert',
+  ]);
+  expect(entries[1].elapsedSeconds).toBe(300);
+  expect(entries[4].elapsedSeconds).toBe(300);
+  expect(labels.actionLabels.timer_5min_alert).toBe('5-Minute Seizure Warning Reached');
+});

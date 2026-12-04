@@ -128,7 +128,9 @@ test.describe('emergency usage record PDF export in device local timezone', () =
     await expect(page.locator('.emergency-btn-export')).toHaveCount(0);
 
     await page.getByRole('button', { name: /開始發作計時/ }).click();
-    await page.clock.runFor(65000);
+    // Advance past 5 minutes so the 5-minute warning milestone is also recorded in the log.
+    await page.clock.runFor(305000);
+    await expect(page.getByText('🚨 超過 5 分鐘緊急警告')).toBeVisible();
     await page.getByRole('button', { name: /暫停計時/ }).click();
     await page.getByRole('button', { name: '播放', exact: true }).click();
     await page.getByRole('button', { name: '暫停', exact: true }).click();
@@ -157,8 +159,8 @@ test.describe('emergency usage record PDF export in device local timezone', () =
     await exportBtn.click();
     const download = await downloadPromise;
 
-    // Local device time in Asia/Hong_Kong is 18:01:05, NOT 10:01:05 UTC.
-    expect(download.suggestedFilename()).toBe('EFHK-emergency-log-20261202-180105.pdf');
+    // Local device time in Asia/Hong_Kong is ~18:05:xx, NOT 10:05:xx UTC.
+    expect(download.suggestedFilename()).toMatch(/^EFHK-emergency-log-20261202-1805\d{2}\.pdf$/);
 
     const pdfBuf = await readDownloadBytes(download);
     const pdfLatin1 = pdfBuf.toString('latin1');
@@ -167,7 +169,7 @@ test.describe('emergency usage record PDF export in device local timezone', () =
     expect(pdfLatin1.endsWith('%%EOF\n')).toBe(true);
     expect(pdfLatin1).toContain('/Filter /DCTDecode');
     expect(pdfLatin1).toContain('/Count 1');
-    expect(pdfLatin1).toContain("/CreationDate (D:20261202180105+08'00')");
+    expect(pdfLatin1).toMatch(/\/CreationDate \(D:202612021805\d{2}\+08'00'\)/);
   });
 
   test('Back leaving dialog offers Export PDF & Quit and Quit without Exporting after actions', async ({ page }) => {

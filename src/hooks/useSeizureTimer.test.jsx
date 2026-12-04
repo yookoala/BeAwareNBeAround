@@ -2,8 +2,8 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { useSeizureTimer } from './useSeizureTimer';
 
-function TimerProbe() {
-  const timer = useSeizureTimer();
+function TimerProbe({ onReach5Min } = {}) {
+  const timer = useSeizureTimer({ onReach5Min });
   return (
     <div>
       <div data-testid="elapsed">{timer.elapsedSeconds}</div>
@@ -132,4 +132,33 @@ test('getElapsedSeconds reads live elapsed seconds synchronously between tick in
   const readBtn = screen.getByText('readElapsed');
   fireEvent.click(readBtn);
   expect(readBtn.dataset.read).toBe('4');
+});
+
+test('onReach5Min fires once when crossing 300s, does not duplicate, and fires again after reset', () => {
+  const onReach5Min = vi.fn();
+  render(<TimerProbe onReach5Min={onReach5Min} />);
+
+  fireEvent.click(screen.getByText('start'));
+  vi.setSystemTime(new Date('2026-12-02T10:04:59Z'));
+  act(() => { vi.advanceTimersByTime(500); });
+  expect(onReach5Min).not.toHaveBeenCalled();
+
+  vi.setSystemTime(new Date('2026-12-02T10:05:00Z'));
+  act(() => { vi.advanceTimersByTime(500); });
+  expect(onReach5Min).toHaveBeenCalledTimes(1);
+  expect(onReach5Min).toHaveBeenCalledWith(300);
+
+  // Subsequent ticks above 300s must not fire again.
+  vi.setSystemTime(new Date('2026-12-02T10:05:10Z'));
+  act(() => { vi.advanceTimersByTime(1000); });
+  expect(onReach5Min).toHaveBeenCalledTimes(1);
+
+  // Resetting and reaching 5 minutes in a new episode fires a second time.
+  // System time is now 10:05:11Z (after 1000ms advance above).
+  fireEvent.click(screen.getByText('reset'));
+  fireEvent.click(screen.getByText('start'));
+  vi.setSystemTime(new Date('2026-12-02T10:10:13Z'));
+  act(() => { vi.advanceTimersByTime(500); });
+  expect(onReach5Min).toHaveBeenCalledTimes(2);
+  expect(onReach5Min).toHaveBeenLastCalledWith(302);
 });

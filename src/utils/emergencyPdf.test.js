@@ -35,6 +35,7 @@ const SAMPLE_LABELS = {
     voice_pause: 'Pause Voice Guide',
     record_video: 'Record Seizure Video',
     call_999: 'Call 999 Ambulance',
+    timer_5min_alert: '5-Minute Seizure Warning Reached',
   },
 };
 
@@ -183,10 +184,12 @@ describe('renderEmergencyLogPages and exportEmergencyLogPdf', () => {
   test('renders app identity header, device timezone metadata, and activity table rows onto A4 canvas pages', () => {
     const { createCanvas, pagesRecorded } = createMockCanvasFactory();
     const t0 = new Date(2026, 11, 4, 14, 10, 0).getTime();
-    const t1 = new Date(2026, 11, 4, 14, 10, 45).getTime();
+    const t1 = new Date(2026, 11, 4, 14, 15, 0).getTime();
+    const t2 = new Date(2026, 11, 4, 14, 15, 10).getTime();
     const entries = [
       { id: 1, actionType: 'timer_start', timestampMs: t0, elapsedSeconds: 0 },
-      { id: 2, actionType: 'call_999', timestampMs: t1, elapsedSeconds: 45 },
+      { id: 2, actionType: 'timer_5min_alert', timestampMs: t1, elapsedSeconds: 300 },
+      { id: 3, actionType: 'call_999', timestampMs: t2, elapsedSeconds: 310 },
     ];
 
     const mockLogo = { complete: true, naturalWidth: 192, naturalHeight: 192 };
@@ -221,9 +224,12 @@ describe('renderEmergencyLogPages and exportEmergencyLogPdf', () => {
     expect(texts).toContain('2026-12-04 14:10:00');
     expect(texts).toContain('Start Seizure Timer');
     expect(texts).toContain('00:00');
-    expect(texts).toContain('2026-12-04 14:10:45');
+    expect(texts).toContain('2026-12-04 14:15:00');
+    expect(texts).toContain('5-Minute Seizure Warning Reached');
+    expect(texts).toContain('05:00');
+    expect(texts).toContain('2026-12-04 14:15:10');
     expect(texts).toContain('Call 999 Ambulance');
-    expect(texts).toContain('00:45');
+    expect(texts).toContain('05:10');
     expect(texts).toContain('Page 1 / 1');
     // Releases canvas backing store after export to stay within mobile memory budgets.
     expect(rendered[0].canvas.width).toBe(0);
